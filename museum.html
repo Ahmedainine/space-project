@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>Музей космонавтики · Иоанновский равелин · СССР в космосе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --cream:#f2ebe0;--cream2:#e8dfd2;--cream3:#ddd3c4;
+  --ink:#1a2535;--ink2:#2c3f58;--ink3:#4a6070;
+  --navy:#152033;--navy2:#1e3050;
+  --gold:#a0722a;--gold2:#c49040;--gold3:#e0b870;
+  --blue:#2a4a78;--blue2:#3a5f90;--white:#fdf8f0;
+  --ff-display:'Playfair Display','Georgia',serif;
+  --ff-body:'Libre Baskerville','Georgia',serif;
+  --ff-ui:'Inter',-apple-system,sans-serif;
+  --shadow-sm:0 2px 8px rgba(26,37,53,.07);
+  --shadow-md:0 6px 24px rgba(26,37,53,.11);
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;}
+@media(max-width:820px){.nav-toggle{display:block;}.nav-links{display:none;}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}}
+.page-hero{min-height:40vh;display:flex;align-items:flex-end;padding:100px 24px 60px;background:linear-gradient(160deg,#0f1f35 0%,#152033 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(42,74,120,.3),transparent);}
+.page-hero-body{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.page-chip{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:6px 18px;border-radius:2px;background:rgba(192,160,80,.07);text-transform:uppercase;display:inline-block;margin-bottom:20px;}
+.page-h1{font-family:var(--ff-display);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;color:#ede0ca;line-height:1.05;margin-bottom:14px;}
+.page-h1 em{color:#c8a050;font-style:italic;}
+.page-sub{font-size:.95rem;color:rgba(192,170,130,.7);font-style:italic;max-width:580px;}
+.breadcrumb{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.1em;color:rgba(192,160,80,.4);text-transform:uppercase;margin-bottom:16px;}
+.breadcrumb a{color:rgba(192,160,80,.5);}
+section{padding:72px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+section.dark{background:linear-gradient(160deg,#152033 0%,#0f1f35 100%);color:#e8ddd0;}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.dark .sec-tag{color:var(--gold3);}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:16px;}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.dark .sec-h2{color:#ede0ca;}
+.dark .sec-h2 em{color:#c8a050;}
+.sec-intro{font-size:.95rem;color:var(--ink3);line-height:1.9;max-width:700px;margin-bottom:48px;}
+.dark .sec-intro{color:rgba(232,221,208,.65);}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+.page-body-text{font-size:.92rem;color:var(--ink3);line-height:1.9;margin-bottom:18px;}
+.page-body-text strong{color:var(--blue);}
+.section-photo{width:100%;border-radius:2px;overflow:hidden;box-shadow:var(--shadow-md);margin:28px 0;}
+.section-photo img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;}
+.section-photo-cap{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.1em;color:var(--ink3);padding:8px 12px;background:var(--cream2);text-transform:uppercase;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;}}
+/* HISTORY BOX */
+.history-box{background:rgba(42,74,120,.05);border-left:4px solid var(--blue);padding:24px 28px;border-radius:0 4px 4px 0;margin:24px 0;}
+.history-box h3{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:10px;}
+.history-box p{font-size:.87rem;color:var(--ink3);line-height:1.85;}
+/* TECH EXHIBIT */
+.tech-exhibit{background:var(--cream2);border:1px solid rgba(26,37,53,.1);border-radius:4px;padding:22px 26px;margin:20px 0;}
+.tech-exhibit strong{color:var(--blue);}
+.tech-exhibit p{font-size:.87rem;color:var(--ink3);line-height:1.85;margin-bottom:12px;}
+.tech-exhibit p:last-child{margin-bottom:0;}
+/* LEGACY GRID */
+.legacy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0;}
+.legacy-card{background:var(--white);border:1px solid rgba(26,37,53,.1);border-radius:2px;padding:20px 22px;box-shadow:var(--shadow-sm);}
+.legacy-card h4{font-family:var(--ff-display);font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:8px;}
+.legacy-card p{font-size:.82rem;color:var(--ink3);line-height:1.75;}
+/* GLUSHKO QUOTE */
+.quote-glushko{position:relative;padding:28px 32px 28px 48px;margin:28px 0;background:var(--navy);border-radius:4px;}
+.quote-glushko::before{content:'"';position:absolute;left:16px;top:10px;font-family:var(--ff-display);font-size:4rem;color:var(--gold3);opacity:.4;line-height:1;}
+.quote-glushko p{font-family:var(--ff-body);font-style:italic;color:rgba(232,221,208,.85);font-size:.92rem;line-height:1.9;}
+.quote-glushko cite{display:block;margin-top:10px;font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--gold3);font-style:normal;text-transform:uppercase;}
+/* GALLERY ROW */
+.gallery-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0;}
+@media(max-width:580px){.gallery-row{grid-template-columns:1fr 1fr;}}
+.gallery-img{border-radius:2px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.gallery-img img{width:100%;height:160px;object-fit:cover;display:block;}
+.gallery-img span{display:block;font-family:var(--ff-ui);font-size:.5rem;letter-spacing:.08em;color:var(--ink3);padding:5px 8px;background:var(--cream2);text-transform:uppercase;}
+
+/* VIDEO EMBED */
+.video-wrap{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;margin:32px 0;}
+.video-container{flex:0 0 560px;max-width:100%;position:relative;padding-bottom:56.25%;height:0;border-radius:6px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.video-meta{flex:1 1 280px;}
+.video-meta h3{font-family:'Playfair Display','Georgia',serif;font-size:1.2rem;font-weight:700;color:#ede0ca;margin-bottom:12px;}
+.video-meta p{font-size:.84rem;color:rgba(232,221,208,.65);line-height:1.8;margin-bottom:12px;}
+.video-meta ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.video-meta li{font-size:.8rem;color:rgba(232,221,208,.6);padding-left:16px;position:relative;}
+.video-meta li::before{content:'—';position:absolute;left:0;color:#e0b870;}
+@media(max-width:680px){.video-container{flex:0 0 100%;}}
+
+/* VIDEO TEASER */
+.video-teaser{background:linear-gradient(135deg,#0f1f35 0%,#1e3050 100%);border-radius:6px;padding:36px 40px;margin:32px 0;display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+.video-teaser-icon{font-size:3.5rem;flex-shrink:0;}
+.video-teaser-body h3{font-family:var(--ff-display);font-size:1.2rem;font-weight:700;color:#ede0ca;margin-bottom:8px;}
+.video-teaser-body p{font-size:.84rem;color:rgba(232,221,208,.65);line-height:1.8;}
+.video-teaser-body ul{margin-top:10px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.video-teaser-body li{font-size:.8rem;color:rgba(232,221,208,.6);padding-left:18px;position:relative;}
+.video-teaser-body li::before{content:'▶';position:absolute;left:0;color:var(--gold3);font-size:.5rem;top:3px;}
+/* HYP BOX */
+.hyp-box{background:var(--navy);border-left:4px solid var(--gold2);border-radius:2px;padding:28px 34px;margin-top:48px;}
+.hyp-box h3{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:#ede0ca;margin-bottom:14px;}
+.hyp-box ul{padding-left:0;list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+.hyp-box li{font-size:.86rem;color:rgba(232,221,208,.65);line-height:1.7;padding-left:20px;position:relative;}
+.hyp-box li::before{content:'▶';position:absolute;left:0;color:var(--gold3);font-size:.55rem;top:4px;}
+.hyp-box strong{color:var(--gold3);}
+.hyp-box em{color:rgba(232,221,208,.85);}
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-ui);font-size:.66rem;letter-spacing:.1em;color:var(--blue);border:1.5px solid rgba(42,74,120,.3);padding:11px 20px;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+@media(max-width:780px){section{padding:52px 16px;}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">СССР · <b>Космос</b></a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="prehistory.html">РОЛМ</a>
+      <a href="tsiolkovsky.html">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html">Контекст</a>
+      <a href="museum.html" class="active">Музей</a>
+      <a href="cards.html">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-body">
+    <div class="breadcrumb"><a href="index.html">Главная</a> · Раздел VI</div>
+    <div class="page-chip">Глава VI · Петропавловская крепость</div>
+    <h1 class="page-h1">Музей космонавтики —<br><em>колыбель ракетных двигателей</em></h1>
+    <p class="page-sub">Иоанновский равелин: место, где чертежи 1930-х превратились в живую историю. Созданный не по госприказу, а по велению сердца.</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- SECTION 1: IOANNOVSKY RAVELIН -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Санкт-Петербург · Петропавловская крепость</div>
+    <h2 class="sec-h2 rv">Иоанновский равелин —<br><em>место памяти и первооткрывательства</em></h2>
+    <p class="sec-intro rv">Музей расположен в Иоанновском равелине Петропавловской крепости. Это не случайный выбор: в 1925–1931 годах именно здесь размещались административный центр и конструкторское бюро Газодинамической лаборатории.</p>
+
+    <div class="two-col">
+      <div>
+        <p class="page-body-text rv">Стены равелина помнят, как В.П. Глушко и его коллеги чертили первые схемы электрических ракетных двигателей. В соседних помещениях на Ржевке велись производственные испытания, но чертежи, расчёты и первые прототипы рождались в стенах крепости.</p>
+        <p class="page-body-text rv">Петропавловская крепость, известная прежде как политическая тюрьма, стала колыбелью советского ракетостроения — исторический парадокс, достойный отдельного осмысления.</p>
+        <div class="history-box rv">
+          <h3>📅 1973 год: открытие по инициативе ветеранов</h3>
+          <p>Музей был открыт в <strong>1973 году</strong> в мемориальных залах Иоанновского равелина. Главная особенность: он создан <strong>не по государственному приказу</strong>, а по личной инициативе ветеранов ГДЛ при непосредственном участии академика В.П. Глушко. Инженеры-первопроходцы собрали архивные материалы, восстановили утраченные чертежи и своими руками оформили экспозицию.</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-photo rv">
+          <img src="IMG_3255.jpeg" alt="Иоанновский равелин, Петропавловская крепость" onerror="this.style.display='none'">
+          <div class="section-photo-cap">Иоанновский равелин · Петропавловская крепость · Санкт-Петербург</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-row">
+      <div class="gallery-img rv">
+        <img src="IMG_3256.jpeg" alt="Залы музея" onerror="this.style.display='none'">
+        <span>Экспозиция музея</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.07s">
+        <img src="IMG_3257.jpeg" alt="Архивные материалы" onerror="this.style.display='none'">
+        <span>Архивные материалы ГДЛ</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.14s">
+        <img src="IMG_3258.jpeg" alt="Музейные залы" onerror="this.style.display='none'">
+        <span>Залы Иоанновского равелина</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 2: MAIN EXHIBIT — EED -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">Главный экспонат</div>
+    <h2 class="sec-h2 rv">Высоковольтная установка —<br><em>первый в мире ЭРД</em></h2>
+    <p class="sec-intro rv">Центральное место в музее занимает восстановленная высоковольтная установка для испытаний первых электрических ракетных двигателей, работавших в ГДЛ в 1932–1933 гг.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="tech-exhibit rv">
+          <p><strong>Принцип действия:</strong> через центральную форсунку подаётся рабочее тело (алюминиевая или магниевая проволока, ртуть). Разряд конденсатора высокой мощности мгновенно испаряет вещество, создавая раскалённый газовый поток. Тяга фиксировалась на <strong>баллистическом маятнике</strong> — приборе, принцип работы которого перекликается с исследованиями физических колебаний, изучаемыми в университетских лабораториях.</p>
+          <p>Несмотря на то, что технологии 1930-х не позволили создать компактную бортовую электростанцию, именно эти чертежи легли в основу советских ионных и плазменных двигателей, впервые применённых в космосе в <strong>1964 году</strong> (корабль «Восход-1», станция «Зонд-2»).</p>
+        </div>
+        <p class="page-body-text rv">Экспонат уникален тем, что является не просто макетом, а <strong>реконструированной рабочей установкой</strong>, воссозданной по оригинальным чертежам 1930-х годов самими ветеранами ГДЛ.</p>
+      </div>
+      <div>
+        <div class="section-photo rv">
+          <img src="IMG_3259.jpeg" alt="Высоковольтная установка ЭРД" onerror="this.style.display='none'">
+          <div class="section-photo-cap">Восстановленная высоковольтная установка · Испытания ЭРД · 1932–1933</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-row">
+      <div class="gallery-img rv">
+        <img src="IMG_3262.jpeg" alt="Детали установки" onerror="this.style.display='none'">
+        <span>Детали высоковольтной установки</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.07s">
+        <img src="IMG_3263.jpeg" alt="Схемы ЭРД" onerror="this.style.display='none'">
+        <span>Схемы и чертежи ЭРД</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.14s">
+        <img src="IMG_3264.jpeg" alt="Экспонаты музея" onerror="this.style.display='none'">
+        <span>Экспонаты зала ГДЛ</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 3: GLUSHKO VISIT 1978 -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Встреча поколений · 1978</div>
+    <h2 class="sec-h2 rv">Визит Глушко —<br><em>эстафета знаний</em></h2>
+    <p class="sec-intro rv">В 1978 году академик В.П. Глушко лично посетил музей и провёл встречу с бывшими сослуживцами и молодыми инженерами.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="section-photo rv">
+          <img src="glushko.jpg" alt="В.П. Глушко" onerror="this.style.display='none'">
+          <div class="section-photo-cap">Валентин Петрович Глушко · Академик · Создатель первых советских ЖРД</div>
+        </div>
+      </div>
+      <div>
+        <p class="page-body-text rv">Это был не официальный приём, а живой диалог: ветераны вспоминали первые стендовые испытания, обсуждали ошибки и победы, передавали эстафету тем, кто уже строил ракеты «Энергия» и «Протон».</p>
+        <div class="quote-glushko rv">
+          <p>Эта встреча стала символом преемственности: от глухого учителя в Калуге до конструктора, чьи двигатели вывели человека на орбиту. История ГДЛ — это не прошлое, это живая нить, связывающая формулу Циолковского с двигателями «Протона».</p>
+          <cite>— Дух встречи 1978 года, музей Иоанновского равелина</cite>
+        </div>
+        <p class="page-body-text rv">Именно преемственность — от Тихомирова к Глушко, от Глушко к Королёву, от Королёва к тем, кто строил «Мир» и МКС — составляет главную ценность советской инженерной школы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 4: EXHIBITS GALLERY -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">Экспозиция</div>
+    <h2 class="sec-h2 rv">Залы музея —<br><em>живая история ракетостроения</em></h2>
+    <p class="sec-intro rv">Экспозиция охватывает весь путь от первых пороховых шашек Тихомирова до прорывных ЖРД Глушко и первых космических аппаратов.</p>
+
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="gallery-img rv">
+        <img src="IMG_3266.jpeg" alt="Экспонат музея" onerror="this.style.display='none'">
+        <span>Ракетные двигатели ГДЛ</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.05s">
+        <img src="IMG_3267.jpeg" alt="Документы" onerror="this.style.display='none'">
+        <span>Архивные документы</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.1s">
+        <img src="IMG_3269.jpeg" alt="Макеты" onerror="this.style.display='none'">
+        <span>Макеты ракет и агрегатов</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.15s">
+        <img src="IMG_3270.jpeg" alt="Стенды" onerror="this.style.display='none'">
+        <span>Информационные стенды</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.2s">
+        <img src="IMG_3271.jpeg" alt="Фотографии" onerror="this.style.display='none'">
+        <span>Фотографии эпохи ГДЛ</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.25s">
+        <img src="IMG_3272.jpeg" alt="Оборудование" onerror="this.style.display='none'">
+        <span>Историческое оборудование</span>
+      </div>
+    </div>
+
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:0">
+      <div class="gallery-img rv">
+        <img src="IMG_3273.jpeg" alt="Зал музея" onerror="this.style.display='none'">
+        <span>Зал ракетной техники</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.05s">
+        <img src="IMG_3274.jpeg" alt="Детали двигателей" onerror="this.style.display='none'">
+        <span>Детали первых двигателей</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.1s">
+        <img src="IMG_3275.jpeg" alt="Схемы" onerror="this.style.display='none'">
+        <span>Технические схемы</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.15s">
+        <img src="IMG_3276.jpeg" alt="Персоналии" onerror="this.style.display='none'">
+        <span>Портреты пионеров ракетостроения</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.2s">
+        <img src="IMG_3277.jpeg" alt="Экспонаты" onerror="this.style.display='none'">
+        <span>Исторические экспонаты</span>
+      </div>
+      <div class="gallery-img rv" style="transition-delay:.25s">
+        <img src="IMG_3282.jpeg" alt="Аппараты" onerror="this.style.display='none'">
+        <span>Аппаратура 1930-х годов</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 5: LEGACY -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Наследие Глушко</div>
+    <h2 class="sec-h2 rv">Память увековечена —<br><em>аллея и бронзовый бюст</em></h2>
+    <p class="sec-intro rv">Имя Валентина Петровича Глушко навсегда вписано в городской ландшафт Санкт-Петербурга.</p>
+
+    <div class="legacy-grid">
+      <div class="legacy-card rv">
+        <h4>🌿 Аллея Академика Глушко</h4>
+        <p>В Калининском районе Санкт-Петербурга имя создателя первых ЖРД увековечено в названии улицы и аллеи, ведущей к жилым и научным комплексам.</p>
+      </div>
+      <div class="legacy-card rv" style="transition-delay:.08s">
+        <h4>🗽 Бюст во дворе музея</h4>
+        <p>В <strong>апреле 2018 года</strong> во дворе Иоанновского равелина был установлен бронзовый бюст В.П. Глушко. Скульптура обращена лицом к крепостным стенам — туда, где начиналась история.</p>
+      </div>
+      <div class="legacy-card rv" style="transition-delay:.16s">
+        <h4>📚 Живой архив</h4>
+        <p>Музей хранит оригинальные чертежи, переписку, фотографии и технические документы 1920–1940-х годов. Значительная часть фондов до сих пор не оцифрована.</p>
+      </div>
+    </div>
+
+    <div class="gallery-row" style="grid-template-columns:1fr 1fr;margin-top:28px">
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden">
+        <img src="IMG_3283.jpeg" alt="Дополнительные экспонаты" onerror="this.style.display='none'" style="height:220px;object-fit:cover;width:100%">
+        <span>Экспонаты зала ЭРД</span>
+      </div>
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden;transition-delay:.1s">
+        <img src="IMG_3285.jpeg" alt="Зал музея" onerror="this.style.display='none'" style="height:220px;object-fit:cover;width:100%">
+        <span>Мемориальный зал ГДЛ</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 6: VIDEO TEASER -->
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-tag rv">Видеоматериал</div>
+    <h2 class="sec-h2 rv">«Заячий остров:<br><em>колыбель ракетных двигателей»</em></h2>
+
+    <div class="video-wrap rv">
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/xS71qnp1VBI"
+          title="Заячий остров: колыбель ракетных двигателей"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-meta">
+        <h3>Документальный фильм · 5–8 минут</h3>
+        <p>Погрузитесь в атмосферу 1930-х годов: как в стенах Петропавловской крепости испытывались первые в мире электрические ракетные двигатели, как ветераны ГДЛ своими руками создавали музей в 1973 году.</p>
+        <ul>
+          <li>Редкие архивные кадры и фотографии мастерских ГДЛ</li>
+          <li>Объяснение принципа работы высоковольтной установки</li>
+          <li>История создания музея по инициативе ветеранов</li>
+          <li>Визит В.П. Глушко в 1978 году и встреча с сослуживцами</li>
+          <li>Параллель: от первых ЭРД до выхода Леонова в открытый космос (1965)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden">
+        <img src="IMG_3293.jpeg" alt="Кадры из фильма" onerror="this.style.display='none'" style="height:150px;object-fit:cover;width:100%">
+        <span>Зал ГДЛ · съёмка</span>
+      </div>
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden;transition-delay:.07s">
+        <img src="IMG_3301.jpeg" alt="Архивное фото" onerror="this.style.display='none'" style="height:150px;object-fit:cover;width:100%">
+        <span>Архивные кадры</span>
+      </div>
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden;transition-delay:.14s">
+        <img src="IMG_3306.jpeg" alt="Экспозиция" onerror="this.style.display='none'" style="height:150px;object-fit:cover;width:100%">
+        <span>Экспозиция в деталях</span>
+      </div>
+      <div class="gallery-img rv" style="border-radius:4px;overflow:hidden;transition-delay:.21s">
+        <img src="IMG_3307.jpeg" alt="Оборудование" onerror="this.style.display='none'" style="height:150px;object-fit:cover;width:100%">
+        <span>Историческое оборудование</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MORE MUSEUM PHOTOS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">Фотогалерея</div>
+    <h2 class="sec-h2 rv" style="font-size:clamp(1.4rem,3vw,2rem);">Больше из музея — <em>в деталях</em></h2>
+
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div class="gallery-img rv"><img src="IMG_3313.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Интерьер зала</span></div>
+      <div class="gallery-img rv" style="transition-delay:.05s"><img src="IMG_3328.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Технические детали</span></div>
+      <div class="gallery-img rv" style="transition-delay:.1s"><img src="IMG_3341.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Архивные фотографии</span></div>
+      <div class="gallery-img rv" style="transition-delay:.15s"><img src="IMG_3342.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Экспонаты ГДЛ</span></div>
+      <div class="gallery-img rv" style="transition-delay:.2s"><img src="IMG_3343.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Ракетные агрегаты</span></div>
+      <div class="gallery-img rv" style="transition-delay:.25s"><img src="IMG_3360.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Зал первопроходцев</span></div>
+    </div>
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:0">
+      <div class="gallery-img rv"><img src="IMG_3365.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Исторические документы</span></div>
+      <div class="gallery-img rv" style="transition-delay:.05s"><img src="IMG_3368.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Детали двигателей</span></div>
+      <div class="gallery-img rv" style="transition-delay:.1s"><img src="IMG_3369.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Мастерские ГДЛ</span></div>
+      <div class="gallery-img rv" style="transition-delay:.15s"><img src="IMG_3370.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Экспозиция крепости</span></div>
+      <div class="gallery-img rv" style="transition-delay:.2s"><img src="IMG_3371.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Виды равелина</span></div>
+      <div class="gallery-img rv" style="transition-delay:.25s"><img src="IMG_3384.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Архитектура крепости</span></div>
+    </div>
+    <div class="gallery-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:0">
+      <div class="gallery-img rv"><img src="IMG_3385.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Экспонаты</span></div>
+      <div class="gallery-img rv" style="transition-delay:.05s"><img src="IMG_3396.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Зал ракет</span></div>
+      <div class="gallery-img rv" style="transition-delay:.1s"><img src="IMG_3398.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Научные приборы</span></div>
+      <div class="gallery-img rv" style="transition-delay:.15s"><img src="IMG_3401.jpeg" alt="" onerror="this.style.display='none'" style="height:140px;object-fit:cover;width:100%"><span>Наследие ГДЛ</span></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- HYPOTHESIS BOX -->
+<section>
+  <div class="wrap">
+    <div class="hyp-box rv">
+      <h3>🔍 Почему это подтверждает рабочую гипотезу?</h3>
+      <p>История музея ГДЛ — ярчайший пример <strong>внутреннего стимула</strong> развития космонавтики. Ветераны не ждали государственного приказа — они действовали из внутренней потребности сохранить наследие.</p>
+      <ul>
+        <li><strong>Создан без госзаказа:</strong> ветераны собрали экспонаты, восстановили установки и оформили залы на свои средства и в свободное время.</li>
+        <li><strong>Память как двигатель:</strong> музей стал не архивом, а живым центром просвещения, где чертежи 1930-х годов объясняли принципы современных ионных двигателей.</li>
+        <li><strong>Преемственность знаний:</strong> встречи Глушко с коллегами, передача архивов, личные дары — всё это формировало «культуру знания», которая пережила репрессии, войны и смену эпох.</li>
+      </ul>
+    </div>
+
+    <div class="nav-bottom">
+      <a href="space_race.html" class="nav-btn rv">← Мировой контекст</a>
+      <a href="cards.html" class="nav-btn rv">Доказательные карточки →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>СССР · Космос</span> · ИТМО 2026 · Все материалы созданы в образовательных целях
+</footer>
+
+<script>
+const nav=document.getElementById('main-nav');
+const tog=document.getElementById('navTog');
+tog.addEventListener('click',()=>nav.classList.toggle('open'));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open');});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

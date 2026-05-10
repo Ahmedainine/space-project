@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>Мировой контекст · СССР в космосе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{--cream:#f2ebe0;--cream2:#e8dfd2;--cream3:#ddd3c4;--ink:#1a2535;--ink2:#2c3f58;--ink3:#4a6070;--navy:#152033;--navy2:#1e3050;--gold:#a0722a;--gold2:#c49040;--gold3:#e0b870;--blue:#2a4a78;--blue2:#3a5f90;--white:#fdf8f0;--ff-display:'Playfair Display','Georgia',serif;--ff-body:'Libre Baskerville','Georgia',serif;--ff-ui:'Inter',-apple-system,sans-serif;--shadow-sm:0 2px 8px rgba(26,37,53,.07);--shadow-md:0 6px 24px rgba(26,37,53,.11);}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;}
+@media(max-width:820px){.nav-toggle{display:block;}.nav-links{display:none;}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}}
+.page-hero{min-height:40vh;display:flex;align-items:flex-end;padding:100px 24px 60px;background:linear-gradient(160deg,#152033 0%,#0c1825 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(42,74,120,.3),transparent);}
+.page-hero-body{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.page-chip{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:6px 18px;border-radius:2px;background:rgba(192,160,80,.07);text-transform:uppercase;display:inline-block;margin-bottom:20px;}
+.page-h1{font-family:var(--ff-display);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;color:#ede0ca;line-height:1.05;margin-bottom:14px;}
+.page-h1 em{color:#c8a050;font-style:italic;}
+.page-sub{font-size:.95rem;color:rgba(192,170,130,.7);font-style:italic;max-width:580px;}
+.breadcrumb{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.1em;color:rgba(192,160,80,.4);text-transform:uppercase;margin-bottom:16px;}
+.breadcrumb a{color:rgba(192,160,80,.5);}
+section{padding:72px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:16px;}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.sec-intro{font-size:.95rem;color:var(--ink3);line-height:1.9;max-width:700px;margin-bottom:48px;}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+.page-body-text{font-size:.92rem;color:var(--ink3);line-height:1.9;margin-bottom:18px;}
+.page-body-text strong{color:var(--blue);}
+
+/* PIONEER GRID */
+.pioneer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin:32px 0;}
+.pioneer-card{background:var(--white);border:1px solid rgba(26,37,53,.1);border-top:3px solid var(--blue);border-radius:2px;padding:22px 24px;box-shadow:var(--shadow-sm);}
+.pioneer-card h3{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.pioneer-card .country{font-family:var(--ff-ui);font-size:.62rem;color:var(--blue2);margin-bottom:12px;}
+.pioneer-card ul{padding-left:18px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.pioneer-card li{font-size:.82rem;color:var(--ink3);line-height:1.6;}
+.pioneer-card li strong{color:var(--blue);}
+.pioneer-card blockquote{font-style:italic;font-size:.8rem;color:var(--gold);border-left:2px solid rgba(160,114,42,.3);padding-left:12px;}
+
+/* COMPARISON TABLE */
+.table-wrap{overflow-x:auto;margin:28px 0;}
+.cmp-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.cmp-table th{background:var(--navy);color:#ede0ca;font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.08em;padding:12px 14px;text-align:left;white-space:nowrap;}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid rgba(26,37,53,.08);color:var(--ink3);vertical-align:top;line-height:1.55;}
+.cmp-table tr:hover td{background:rgba(42,74,120,.03);}
+.cmp-table td:first-child{font-weight:600;color:var(--ink2);}
+
+/* FACTORS SCALE */
+.factors-scale{background:linear-gradient(90deg,rgba(42,120,74,.12) 0%,rgba(192,160,80,.1) 50%,rgba(180,60,60,.12) 100%);border-radius:6px;padding:28px 32px;margin:28px 0;}
+.scale-legend{display:flex;justify-content:space-between;margin-bottom:20px;font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;}
+.scale-legend .internal{color:#4a9660;}
+.scale-legend .external{color:#b04040;}
+.event-list{display:flex;flex-direction:column;gap:10px;}
+.event-item{background:rgba(255,255,255,.7);border-radius:4px;padding:10px 14px;font-size:.84rem;color:var(--ink3);}
+.event-item strong{color:var(--blue);}
+.event-item .tag-i{color:#4a9660;font-weight:600;}
+.event-item .tag-e{color:#b04040;font-weight:600;}
+.event-item .tag-m{color:#a07020;font-weight:600;}
+
+/* CONCLUSION */
+.conclusion-box{background:rgba(42,120,74,.06);border:2px solid rgba(42,120,74,.2);border-radius:6px;padding:24px 28px;margin:28px 0;}
+.conclusion-box h3{font-family:var(--ff-display);font-size:1.05rem;font-weight:700;color:#4a9660;margin-bottom:12px;}
+.conclusion-box p{font-size:.87rem;color:var(--ink3);line-height:1.85;}
+.conclusion-box p strong{color:var(--ink2);}
+.conclusion-box p em{color:#4a9660;}
+
+.hyp-box{background:var(--navy);border-left:4px solid var(--gold2);border-radius:2px;padding:28px 34px;margin-top:48px;}
+.hyp-box h3{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:#ede0ca;margin-bottom:14px;}
+.hyp-box p{font-size:.88rem;color:rgba(232,221,208,.7);line-height:1.88;}
+.hyp-box ul{padding-left:0;list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+.hyp-box li{font-size:.86rem;color:rgba(232,221,208,.65);line-height:1.7;padding-left:20px;position:relative;}
+.hyp-box li::before{content:'▶';position:absolute;left:0;color:var(--gold3);font-size:.55rem;top:4px;}
+.hyp-box strong{color:var(--gold3);}
+.hyp-box em{color:rgba(232,221,208,.85);}
+
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-ui);font-size:.66rem;letter-spacing:.1em;color:var(--blue);border:1.5px solid rgba(42,74,120,.3);padding:11px 20px;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+@media(max-width:780px){section{padding:52px 16px;}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">СССР · <b>Космос</b></a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="prehistory.html">РОЛМ</a>
+      <a href="tsiolkovsky.html">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html" class="active">Контекст</a>
+      <a href="museum.html">Музей</a>
+      <a href="cards.html">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-body">
+    <div class="breadcrumb"><a href="index.html">Главная</a> · Раздел V</div>
+    <div class="page-chip">Глава V · Мировой контекст</div>
+    <h1 class="page-h1">Гонка за<br><em>космос</em></h1>
+    <p class="page-sub">Советская программа не развивалась в вакууме. Параллельные усилия США, Германии, Великобритании и Франции позволяют понять уникальность советского пути.</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Международные пионеры</div>
+    <h2 class="sec-h2 rv">Ракетостроение <em>в разных странах</em></h2>
+    <p class="sec-intro rv">Советская космическая программа не развивалась в вакууме. Однако пути к космосу у этих стран различались: где-то доминировали военные заказы, где-то — общественный энтузиазм. Сравнительный анализ позволяет понять уникальность советского опыта.</p>
+
+    <div class="pioneer-grid">
+      <div class="pioneer-card rv">
+        <h3>🇺🇸 Роберт Годдард (1882–1945)</h3>
+        <div class="country">США</div>
+        <ul>
+          <li><strong>1926</strong> — первый в мире запуск ракеты на ЖРД (кислород + бензин)</li>
+          <li><strong>1919</strong> — статья «Метод достижения предельных высот»</li>
+          <li><strong>214 патентов</strong> на ракетные технологии</li>
+          <li>Работал в изоляции, подвергался насмешкам прессы</li>
+          <li>Финансирование: частные гранты → военные контракты</li>
+        </ul>
+        <blockquote>«Трудно сказать, что невозможно, ибо мечта вчерашнего дня — надежда сегодня, а реальность завтра»</blockquote>
+      </div>
+      <div class="pioneer-card rv" style="transition-delay:.08s">
+        <h3>🇩🇪 Герман Оберт (1894–1989)</h3>
+        <div class="country">Германия</div>
+        <ul>
+          <li><strong>1923</strong> — книга «Ракета для межпланетного пространства»</li>
+          <li>Доказал математически возможность достижения орбиты</li>
+          <li>Предложил многоступенчатую схему ракеты</li>
+          <li>Учитель Вернера фон Брауна</li>
+          <li>Финансирование: общества → нацистский режим</li>
+        </ul>
+        <blockquote>«Не следует отказываться от своих мечтаний, ибо они — как компас, ведущий нас к звёздам»</blockquote>
+      </div>
+      <div class="pioneer-card rv" style="transition-delay:.16s">
+        <h3>🇩🇪 Вернер фон Браун (1912–1977)</h3>
+        <div class="country">Германия → США</div>
+        <ul>
+          <li><strong>1930-е</strong> — лидер VfR (Общество космических путешествий)</li>
+          <li><strong>1942</strong> — ракета Фау-2 (V-2), высота 189 км</li>
+          <li><strong>1945</strong> — переезд в США (операция «Скрепка»)</li>
+          <li><strong>1969</strong> — Saturn V, высадка «Аполлона-11» на Луну</li>
+          <li>Финансирование: вермахт (1930–1945), NASA (1950–1970)</li>
+        </ul>
+        <blockquote>«Исследования в ракетостроении — не подготовка к войне, а защита от неё»</blockquote>
+      </div>
+      <div class="pioneer-card rv" style="transition-delay:.24s">
+        <h3>🇬🇧 BIS — Британское межпланетное общество</h3>
+        <div class="country">Великобритания</div>
+        <ul>
+          <li><strong>1933</strong> — основание BIS</li>
+          <li><strong>1939</strong> — проект лунной ракеты</li>
+          <li><strong>1940-е</strong> — концепция геостационарной орбиты (Артур Кларк)</li>
+          <li>Отсутствие государственного финансирования до 1950-х</li>
+          <li>Чисто общественная инициатива</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">Сравнительная таблица</div>
+    <h2 class="sec-h2 rv">СССР, США, Германия, <em>Великобритания, Франция</em></h2>
+
+    <div class="table-wrap rv">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>🇷🇺 СССР</th>
+            <th>🇺🇸 США</th>
+            <th>🇩🇪 Германия</th>
+            <th>🇬🇧 Великобритания</th>
+            <th>🇫🇷 Франция</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Первые теоретические работы</td>
+            <td>1903 (Циолковский)</td>
+            <td>1919 (Годдард)</td>
+            <td>1923 (Оберт)</td>
+            <td>1933 (BIS)</td>
+            <td>1912 (Эсно-Пельтери)</td>
+          </tr>
+          <tr>
+            <td>Первый ЖРД</td>
+            <td>1933 (ГИРД-Х)</td>
+            <td>1926 (Годдард)</td>
+            <td>1930-е (VfR)</td>
+            <td>1950-е</td>
+            <td>1940-е</td>
+          </tr>
+          <tr>
+            <td>Первый ИСЗ</td>
+            <td>1957 (Спутник-1)</td>
+            <td>1958 (Explorer-1)</td>
+            <td>—</td>
+            <td>—</td>
+            <td>1965 (Астерикс)</td>
+          </tr>
+          <tr>
+            <td>Первый человек в космосе</td>
+            <td>1961 (Гагарин)</td>
+            <td>1961 (Шепард)</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Высадка на Луну</td>
+            <td>Нет (программа Н-1 закрыта)</td>
+            <td>1969 (Аполлон-11)</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Тип двигателей</td>
+            <td>ЖРД (керосин/кислород)</td>
+            <td>ЖРД (керосин/кислород, водород)</td>
+            <td>ЖРД (спирт/кислород)</td>
+            <td>Твердотопливные</td>
+            <td>ЖРД</td>
+          </tr>
+          <tr>
+            <td>Основной источник финансирования</td>
+            <td>Государство + общественные организации</td>
+            <td>Частные гранты → Военные → NASA</td>
+            <td>Вермахт → Союзники</td>
+            <td>Общественные средства</td>
+            <td>Военные + гражданские</td>
+          </tr>
+          <tr>
+            <td>Ключевая организация</td>
+            <td>ГДЛ, ГИРД, РНИИ, ОКБ-1</td>
+            <td>Clark University, JPL, NASA</td>
+            <td>VfR, Peenemünde</td>
+            <td>BIS</td>
+            <td>LRBA, CNES</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-tag rv" style="margin-top:52px;">Шкала факторов</div>
+    <h2 class="sec-h2 rv" style="font-size:clamp(1.4rem,3vw,2rem);">Внутренние ↔ Внешние <em>факторы</em></h2>
+
+    <div class="factors-scale rv">
+      <div class="scale-legend">
+        <span class="internal">← Внутренние факторы (научный интерес)</span>
+        <span class="external">Внешние факторы (военный заказ) →</span>
+      </div>
+      <div class="event-list">
+        <div class="event-item"><strong>1903</strong> — Статья Циолковского <span class="tag-i">[Внутренний: чистая наука]</span></div>
+        <div class="event-item"><strong>1909</strong> — Основание РОЛМ <span class="tag-i">[Внутренний: общественная инициатива]</span></div>
+        <div class="event-item"><strong>1915</strong> — Книга Перельмана «Межпланетные путешествия» <span class="tag-i">[Внутренний: просвещение]</span></div>
+        <div class="event-item"><strong>1921</strong> — Создание лаборатории Тихомирова <span class="tag-m">[Смешанный: военный заказ + научный интерес]</span></div>
+        <div class="event-item"><strong>1926</strong> — Первый ЖРД Годдарда <span class="tag-i">[Внутренний: частные гранты]</span></div>
+        <div class="event-item"><strong>1931</strong> — Создание ГИРД <span class="tag-i">[Внутренний: общественная организация Осоавиахима]</span></div>
+        <div class="event-item"><strong>1933</strong> — Ракеты ГИРД-09 и ГИРД-Х <span class="tag-i">[Внутренний: инженерный энтузиазм]</span></div>
+        <div class="event-item"><strong>1942</strong> — Фау-2 <span class="tag-e">[Внешний: военное применение]</span></div>
+        <div class="event-item"><strong>1957</strong> — Спутник-1 <span class="tag-m">[Смешанный: наука + политический престиж]</span></div>
+        <div class="event-item"><strong>1961</strong> — Полёт Гагарина <span class="tag-m">[Смешанный: научный прорыв + холодная война]</span></div>
+        <div class="event-item"><strong>1969</strong> — Высадка на Луну <span class="tag-e">[Внешний: гонка престижа]</span></div>
+      </div>
+    </div>
+
+    <div class="conclusion-box rv">
+      <h3>💡 Вывод</h3>
+      <p>Внешние факторы (холодная война, гонка вооружений, политический престиж) <strong>ускорили</strong> реализацию космических программ, но <strong>не создали их</strong>. Теоретический фундамент, инженерная культура, просветительская работа — всё это было заложено <em>за десятилетия до первого спутника</em> внутренними стимулами: научным любопытством, верой в прогресс, стремлением к звёздам.</p>
+      <br>
+      <p>Советский космический прорыв — это <strong>не ответ на внешний вызов</strong>, а <em>закономерный результат</em> развития внутренней научной традиции, начатой Циолковским и поддержанной РОЛМ, ГДЛ, ГИРД.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="hyp-box rv">
+      <h3>🔍 Ключевые различия между советским и американским путём</h3>
+      <ul>
+        <li><strong>Теоретическая база:</strong> Циолковский (1903) опередил Годдарда (1919) и Оберта (1923). Советская школа возникла из чистого научного интереса.</li>
+        <li><strong>Общественная поддержка:</strong> РОЛМ, ГИРД, Перельман, Прянишников создали массовую культуру интереса к космосу за десятилетия до холодной войны. В США Годдард работал в изоляции.</li>
+        <li><strong>Инженерная школа:</strong> ГДЛ и ГИРД возникли как гибридные структуры. Ключевые разработки (ЭРД, ЖРД, управляемые ракеты) шли <em>далеко за рамки военных требований</em>.</li>
+        <li><strong>Отсутствие высадки на Луну:</strong> СССР не проиграл лунную гонку — он <em>выбрал другую стратегию</em>. Орбитальные станции, долговременные экспедиции считались более перспективными.</li>
+        <li><strong>Сравнение с Германией:</strong> Фон Браун создал Фау-2 как оружие. Советские инженеры развивали космонавтику как мирную программу, несмотря на репрессии.</li>
+      </ul>
+    </div>
+
+    <div class="nav-bottom">
+      <a class="nav-btn" href="gdl_gird.html">← ГДЛ и ГИРД</a>
+      <a class="nav-btn" href="museum.html">Далее: Музей →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Технологический прорыв СССР в космосе</span> · Мировой контекст · ИТМО · 2026
+</footer>
+<script>
+document.getElementById('navTog').addEventListener('click',function(){document.getElementById('main-nav').classList.toggle('open');});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>

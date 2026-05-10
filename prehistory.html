@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>РОЛМ и первые просветители · СССР в космосе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+:root{
+  --cream:#f2ebe0;--cream2:#e8dfd2;--cream3:#ddd3c4;
+  --ink:#1a2535;--ink2:#2c3f58;--ink3:#4a6070;
+  --navy:#152033;--navy2:#1e3050;
+  --gold:#a0722a;--gold2:#c49040;--gold3:#e0b870;
+  --blue:#2a4a78;--blue2:#3a5f90;
+  --white:#fdf8f0;
+  --ff-display:'Playfair Display','Georgia',serif;
+  --ff-body:'Libre Baskerville','Georgia',serif;
+  --ff-ui:'Inter',-apple-system,sans-serif;
+  --shadow-sm:0 2px 8px rgba(26,37,53,.07);
+  --shadow-md:0 6px 24px rgba(26,37,53,.11);
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;}
+@media(max-width:820px){.nav-toggle{display:block;}.nav-links{display:none;}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}}
+
+.page-hero{min-height:40vh;display:flex;align-items:flex-end;padding:100px 24px 60px;background:linear-gradient(160deg,#152033 0%,#0c1825 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(42,74,120,.3),transparent);}
+.page-hero-body{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.page-chip{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:6px 18px;border-radius:2px;background:rgba(192,160,80,.07);text-transform:uppercase;display:inline-block;margin-bottom:20px;}
+.page-h1{font-family:var(--ff-display);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;color:#ede0ca;line-height:1.05;margin-bottom:14px;}
+.page-h1 em{color:#c8a050;font-style:italic;}
+.page-sub{font-size:.95rem;color:rgba(192,170,130,.7);font-style:italic;max-width:580px;}
+.breadcrumb{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.1em;color:rgba(192,160,80,.4);text-transform:uppercase;margin-bottom:16px;}
+.breadcrumb a{color:rgba(192,160,80,.5);}
+.breadcrumb a:hover{color:var(--gold3);}
+
+section{padding:72px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+section.dark{background:linear-gradient(160deg,#152033 0%,#0f1f35 100%);color:#e8ddd0;}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:16px;}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.sec-intro{font-size:.95rem;color:var(--ink3);line-height:1.9;max-width:700px;margin-bottom:48px;}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+
+.info-block{background:rgba(42,74,120,.06);border-left:4px solid var(--blue);padding:22px 26px;border-radius:0 4px 4px 0;margin:28px 0;}
+.info-block h3{font-family:var(--ff-display);font-size:1.05rem;font-weight:700;color:var(--blue);margin-bottom:12px;}
+.info-block ul{padding-left:20px;display:flex;flex-direction:column;gap:8px;}
+.info-block li{font-size:.88rem;color:var(--ink3);line-height:1.7;}
+.info-block p{font-size:.88rem;color:var(--ink3);line-height:1.85;margin-top:12px;}
+.info-block strong{color:var(--blue);}
+
+.highlight-box{background:rgba(160,114,42,.08);border:1px solid rgba(160,114,42,.2);border-radius:4px;padding:20px 24px;margin:24px 0;text-align:center;}
+.highlight-box p{font-size:.88rem;color:var(--ink2);line-height:1.8;}
+.highlight-box strong{color:var(--gold);}
+
+.quote-block{border-left:3px solid var(--gold2);padding:16px 20px;font-style:italic;background:rgba(160,114,42,.04);margin:28px 0;border-radius:0 4px 4px 0;}
+.quote-block p{font-size:.9rem;color:var(--ink2);line-height:1.85;}
+.quote-block em{font-size:.78rem;color:var(--ink3);display:block;margin-top:8px;}
+
+.story-card{background:rgba(192,160,80,.07);border:1px solid rgba(192,160,80,.2);border-radius:4px;padding:22px 26px;margin:28px 0;}
+.story-card h3{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:12px;}
+.story-card p{font-size:.88rem;color:var(--ink3);line-height:1.85;}
+.story-card em{color:var(--ink2);}
+
+/* EDITORIAL PORTRAIT ROWS */
+.figure-grid{display:flex;flex-direction:column;gap:2px;margin:48px 0;}
+
+.fig-panel{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  min-height:420px;
+  background:var(--navy);
+  overflow:hidden;
+  position:relative;
+  border-left:3px solid var(--gold2);
+}
+.fig-panel.reverse{grid-template-columns:1fr 360px;}
+.fig-panel.reverse .fig-panel-img{order:2;}
+.fig-panel.reverse .fig-panel-body{order:1;}
+@media(max-width:860px){
+  .fig-panel,.fig-panel.reverse{grid-template-columns:1fr;min-height:unset;}
+  .fig-panel.reverse .fig-panel-img,.fig-panel.reverse .fig-panel-body{order:unset;}
+}
+.fig-panel::before{display:none;}
+
+.fig-panel-img{
+  position:relative;
+  overflow:hidden;
+  background:#060e18;
+}
+.fig-panel-img img{
+  width:100%;
+  height:100%;
+  min-height:360px;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  filter:grayscale(12%) contrast(1.06) brightness(.92);
+  transition:transform .6s ease, filter .6s ease;
+}
+.fig-panel:hover .fig-panel-img img{
+  transform:scale(1.03);
+  filter:grayscale(0%) contrast(1.08) brightness(.96);
+}
+/* horizontal gradient overlay from photo into body */
+.fig-panel-img::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right, transparent 55%, rgba(21,32,51,.95) 100%);
+  pointer-events:none;
+}
+.fig-panel.reverse .fig-panel-img::after{
+  background:linear-gradient(to left, transparent 55%, rgba(21,32,51,.95) 100%);
+}
+@media(max-width:860px){
+  .fig-panel-img::after,.fig-panel.reverse .fig-panel-img::after{
+    background:linear-gradient(to bottom, transparent 60%, rgba(21,32,51,.97) 100%);
+  }
+  .fig-panel-img img{min-height:260px;height:260px;}
+}
+
+.fig-panel-body{
+  padding:44px 40px 44px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+  position:relative;
+  z-index:1;
+  min-width:0; /* critical — prevents grid blowout */
+  overflow:hidden;
+}
+.fig-panel.reverse .fig-panel-body{padding:44px 44px 44px 40px;}
+@media(max-width:860px){
+  .fig-panel-body,.fig-panel.reverse .fig-panel-body{padding:28px 24px 32px;}
+}
+
+.fig-panel-tag{
+  font-family:var(--ff-ui);font-size:.5rem;letter-spacing:.22em;
+  color:var(--gold3);text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.fig-panel-tag::after{content:'';height:1px;width:40px;background:rgba(224,184,112,.3);}
+
+.fig-panel-name{
+  font-family:var(--ff-display);font-size:clamp(1.1rem,1.8vw,1.45rem);
+  font-weight:700;color:#ede0ca;line-height:1.2;margin-bottom:4px;
+  word-break:break-word;
+}
+.fig-panel-dates{
+  font-family:var(--ff-ui);font-size:.65rem;color:rgba(192,160,80,.4);
+  letter-spacing:.06em;margin-bottom:18px;
+}
+.fig-panel-text{
+  font-size:.84rem;color:rgba(232,221,208,.62);line-height:1.9;
+}
+.fig-panel-text strong{color:rgba(232,221,208,.9);}
+.fig-panel-text em{color:rgba(192,160,80,.75);font-style:italic;}
+.fig-panel-text ul{
+  list-style:none;margin-top:16px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.fig-panel-text ul li{
+  padding-left:16px;position:relative;
+  font-size:.82rem;color:rgba(232,221,208,.55);line-height:1.75;
+}
+.fig-panel-text ul li::before{
+  content:'';position:absolute;left:0;top:.65em;
+  width:4px;height:4px;border-radius:50%;background:var(--gold2);
+}
+
+.hyp-box{background:var(--navy);border-left:4px solid var(--gold2);border-radius:2px;padding:28px 34px;margin-top:48px;}
+.hyp-box h3{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:#ede0ca;margin-bottom:14px;}
+.hyp-box p{font-size:.88rem;color:rgba(232,221,208,.7);line-height:1.88;}
+.hyp-box ul{padding-left:0;list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+.hyp-box li{font-size:.86rem;color:rgba(232,221,208,.65);line-height:1.7;padding-left:20px;position:relative;}
+.hyp-box li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold2);}
+.hyp-box strong{color:var(--gold3);}
+.hyp-box em{color:rgba(232,221,208,.85);}
+
+.page-body-text{font-size:.92rem;color:var(--ink3);line-height:1.9;margin-bottom:18px;}
+.page-body-text strong{color:var(--blue);}
+.page-body-text em{color:var(--ink2);}
+ul.content-list{padding-left:22px;display:flex;flex-direction:column;gap:8px;margin:16px 0;}
+ul.content-list li{font-size:.88rem;color:var(--ink3);line-height:1.75;}
+ul.content-list li strong{color:var(--blue);}
+
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-ui);font-size:.66rem;letter-spacing:.1em;color:var(--blue);border:1.5px solid rgba(42,74,120,.3);padding:11px 20px;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+@media(max-width:780px){section{padding:52px 16px;}.page-hero{padding:80px 16px 44px;}}
+
+/* ── ROLM FEATURE PANEL ─────────────────────────────────── */
+.rolm-feature{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:0;
+  margin:40px 0 48px;
+  border:1px solid rgba(26,37,53,.12);
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 8px 32px rgba(26,37,53,.09);
+  background:var(--navy);
+}
+.rolm-img-col{
+  position:relative;
+  overflow:hidden;
+  background:#0a1220;
+  display:flex;
+  flex-direction:column;
+}
+.rolm-img-col img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  filter:sepia(18%) contrast(1.05) brightness(.88);
+  transition:transform .7s ease,filter .7s ease;
+  flex:1;
+  min-height:320px;
+}
+.rolm-feature:hover .rolm-img-col img{
+  transform:scale(1.04);
+  filter:sepia(10%) contrast(1.08) brightness(.93);
+}
+/* no-img fallback: show a decorative placeholder */
+.rolm-img-col.no-img{
+  background:linear-gradient(145deg,#0c1a2e 0%,#152540 50%,#0a1220 100%);
+  min-height:320px;
+}
+.rolm-img-col.no-img::before{
+  content:'МИРОВЕДЕНИЕ';
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--ff-display);
+  font-size:1.4rem;
+  font-weight:700;
+  color:rgba(192,160,80,.2);
+  letter-spacing:.3em;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+}
+/* gradient blending from image into text panel */
+.rolm-img-col::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,transparent 50%,rgba(21,32,51,.98) 100%);
+  pointer-events:none;
+}
+.rolm-img-caption{
+  position:absolute;
+  bottom:14px;
+  left:14px;
+  font-family:var(--ff-ui);
+  font-size:.52rem;
+  letter-spacing:.14em;
+  color:rgba(192,160,80,.45);
+  text-transform:uppercase;
+  z-index:2;
+}
+.rolm-text-col{
+  padding:40px 44px 40px 40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  background:var(--navy);
+  position:relative;
+  z-index:1;
+}
+/* thin gold accent line on left edge of text col */
+.rolm-text-col::before{
+  content:'';
+  position:absolute;
+  left:0;top:32px;bottom:32px;
+  width:2px;
+  background:linear-gradient(to bottom,transparent,rgba(192,160,80,.45),transparent);
+}
+.rolm-title{
+  font-family:var(--ff-display);
+  font-size:clamp(1.15rem,2vw,1.5rem);
+  font-weight:700;
+  color:#ede0ca;
+  line-height:1.25;
+}
+.rolm-body{
+  font-size:.875rem;
+  color:rgba(232,221,208,.68);
+  line-height:1.92;
+}
+.rolm-body strong{color:rgba(232,221,208,.92);}
+@media(max-width:780px){
+  .rolm-feature{grid-template-columns:1fr;}
+  .rolm-img-col img,.rolm-img-col.no-img{min-height:220px;height:220px;}
+  .rolm-img-col::after{background:linear-gradient(to bottom,transparent 50%,rgba(21,32,51,.98) 100%);}
+  .rolm-text-col{padding:28px 24px 32px;}
+  .rolm-text-col::before{display:none;}
+}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">СССР · <b>Космос</b></a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="prehistory.html" class="active">РОЛМ</a>
+      <a href="tsiolkovsky.html">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html">Контекст</a>
+      <a href="museum.html">Музей</a>
+      <a href="cards.html">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-body">
+    <div class="breadcrumb"><a href="index.html">Главная</a> · Раздел I</div>
+    <div class="page-chip">Глава I · Исторические предпосылки</div>
+    <h1 class="page-h1">РОЛМ и первые<br><em>просветители</em></h1>
+    <p class="page-sub">Космическая эра началась не на стартовых площадках, а в лекционных залах и библиотечных кабинетах.</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Истоки · 1909 год</div>
+    <h2 class="sec-h2 rv">Космическая эра началась не на<br><em>стартовых площадках</em></h2>
+    <p class="sec-intro rv">Её колыбелью стали лекционные залы, библиотечные кабинеты и частные письма. За десятилетия до первых ракетных двигателей в СССР сформировалась уникальная интеллектуальная среда, превратившая мечту о межпланетных полётах в строгую научную программу. Этот процесс шёл не по приказу, а по зову внутреннего научного интереса.</p>
+
+    <div class="sec-tag rv">Русское Общество Любителей Мироведения</div>
+    <h2 class="sec-h2 rv" style="font-size:clamp(1.5rem,3vw,2.2rem);">РОЛМ — <em>Колыбель Идеи</em></h2>
+
+    <div class="rolm-feature rv">
+      <div class="rolm-img-col">
+        <img src="rolm_journal.jpg" alt="Журнал РОЛМ" onerror="this.parentElement.classList.add('no-img')">
+        <div class="rolm-img-caption">Известия РОЛМ · Том XII · 1923</div>
+      </div>
+      <div class="rolm-text-col">
+        <div class="fig-panel-tag">1909 — 1930-е гг.</div>
+        <div class="rolm-title">Русское Общество Любителей Мироведения</div>
+        <div class="rolm-body">Основанное в <strong>1909 году</strong> в Санкт-Петербурге, РОЛМ стало первой в России общественной организацией, объединившей учёных, педагогов и энтузиастов вокруг идей астрономии, геофизики и межпланетных путешествий. Несмотря на петербургскую прописку, членами общества стали исследователи и популяризаторы со всей страны.</div>
+      </div>
+    </div>
+
+    <div class="info-block rv">
+      <h3>Устав и символика</h3>
+      <ul>
+        <li><strong>Цель:</strong> объединять любителей естественных и физико-математических знаний, оказывать содействие в научных работах, повышать уровень исследований.</li>
+        <li><strong>Просвещение:</strong> распространять знания в широких слоях населения, пробуждать интерес к задачам мироведения.</li>
+        <li><strong>Наука:</strong> проводить самостоятельные изыскания в области астрономии и геофизики.</li>
+      </ul>
+      <p>Общество имело собственную эмблему — <em>древнеегипетское изображение крылатого солнца</em>, символ возрождения и устремлённости ввысь. Выпускался журнал <strong>«Известия РОЛМ»</strong>, звучал гимн, проводились регулярные заседания и публичные лекции.</p>
+    </div>
+
+    <p class="page-body-text rv">В <strong>1919 году</strong> К.Э. Циолковский был принят в РОЛМ как <strong>почётный и пожизненный член</strong>. В разное время в общество входили Н.А. Рынин, В.П. Глушко, а ключевую роль в его деятельности играли два человека, чьи имена навсегда вписаны в историю просвещения: Яков Перельман и Василий Прянишников.</p>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-tag rv" style="color:var(--gold3);">Ключевые фигуры</div>
+    <h2 class="sec-h2 rv" style="color:#ede0ca;">Люди, создавшие <em style="color:#c8a050;">культуру знания</em></h2>
+
+    <div class="figure-grid">
+
+      <!-- ROW 1: Perelman — photo left, text right -->
+      <div class="fig-panel rv">
+        <div class="fig-panel-img">
+          <img src="perelman.jpg" alt="Яков Перельман" onerror="this.parentElement.style.background='#0a1628'">
+        </div>
+        <div class="fig-panel-body">
+          <div class="fig-panel-tag">Популяризатор науки</div>
+          <div class="fig-panel-name">Я.И. Перельман</div>
+          <div class="fig-panel-dates">1882 — 1942</div>
+          <div class="fig-panel-text">
+            Яков Исидорович Перельман — русский и советский учёный, педагог, основоположник жанра научно-популярной литературы и автор термина <em>«научная фантастика»</em>. Более <strong>20 лет</strong> он вёл активную переписку с К.Э. Циолковским, выступая главным пропагандистом его идей.
+            <ul>
+              <li>Организатор «Дома занимательной науки» в Ленинграде</li>
+              <li>Возглавлял отдел пропаганды в ЛенГИРД</li>
+              <li>Разрабатывал проект первой противоградовой ракеты</li>
+              <li>Переписывался с С.П. Королёвым о популяризации</li>
+              <li>Оставил более <strong>100 книг</strong>, включая «Межпланетные путешествия» (1915)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2: Pryanishnikov — text left, photo right -->
+      <div class="fig-panel reverse rv" style="transition-delay:.1s">
+        <div class="fig-panel-img">
+          <img src="pryanishnikov.jpg" alt="В.И. Прянишников" onerror="this.parentElement.style.background='#0a1628'">
+        </div>
+        <div class="fig-panel-body">
+          <div class="fig-panel-tag">Астроном · лектор</div>
+          <div class="fig-panel-name">В.И. Прянишников</div>
+          <div class="fig-panel-dates">1890 — 1980</div>
+          <div class="fig-panel-text">
+            Василий Иосифович Прянишников — астроном, профессор, преподаватель Высшего военно-морского училища им. М.В. Фрунзе. С 1918 года начал лекционную деятельность, прочитав за жизнь <strong>более 20 000 научно-популярных лекций</strong>.
+            <ul>
+              <li>Автор книги «Занимательное мироведение»</li>
+              <li>Один из основателей Дома занимательной науки</li>
+              <li>Во время блокады — более 1500 лекций для бойцов фронта</li>
+              <li>Награждён орденом Красной Звезды</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Book — photo left, text right -->
+      <div class="fig-panel rv" style="transition-delay:.2s">
+        <div class="fig-panel-img">
+          <img src="perelmanbook.jpg" alt="Книга Перельмана" style="object-position:center center;" onerror="this.parentElement.style.background='#0a1628'">
+        </div>
+        <div class="fig-panel-body">
+          <div class="fig-panel-tag">Ключевое издание · 1915</div>
+          <div class="fig-panel-name">«Межпланетные путешествия»</div>
+          <div class="fig-panel-dates">Я.И. Перельман · 10 переизданий за 20 лет</div>
+          <div class="fig-panel-text">
+            Первая в России книга, научно обосновывающая возможность полёта в космос. Переиздавалась <strong>10 раз</strong> за 20 лет. Серия «Занимательная физика», «Занимательная астрономия» и другие книги Перельмана сформировали интерес к точным наукам у целого поколения будущих инженеров и конструкторов.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-block rv" style="border-left-color:var(--gold2);background:rgba(192,160,80,.07);">
+      <p style="color:rgba(232,221,208,.82);">«Дорогой проф., лектор и русский Фламмарион! Никогда не забуду Ваших услуг по распространению идей звездоплавания и металлического дирижабля... Всегда Ваш К. Циолковский».</p>
+      <em style="color:rgba(192,160,80,.55);">— Из письма К.Э. Циолковского В.И. Прянишникову, 22 сентября 1932 г.</em>
+    </div>
+
+    <div class="story-card rv" style="background:rgba(192,160,80,.06);border-color:rgba(192,160,80,.18);">
+      <h3 style="color:var(--gold3);">Связь поколений: как Прянишников помог Глушко</h3>
+      <p style="color:rgba(232,221,208,.65);">После одной из лекций в Одессе к профессору подошёл молодой студент: <em style="color:rgba(232,221,208,.85);">«Валентин Глушко. Я прошу помочь мне перевестись в Ленинградский университет, потому как считаю, что ЛГУ — это самая высокая научная база»</em>. Глушко показал письма Циолковского с автографами. Прянишников выслушал, пообещал помочь — и выполнил. Этот поступок стал точкой входа в ракетную технику для будущего создателя первых советских ЖРД.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Вывод по разделу</div>
+    <h2 class="sec-h2 rv">Почему это важно для <em>нашей гипотезы?</em></h2>
+
+    <div class="hyp-box rv">
+      <h3>РОЛМ, Перельман и Прянишников — ярчайшие примеры внутренних стимулов</h3>
+      <p>Они действовали не по военному приказу и не в ответ на внешнеполитическое давление. Их двигали:</p>
+      <ul>
+        <li><strong>Научный энтузиазм</strong> — вера в то, что космос доступен человеческому разуму.</li>
+        <li><strong>Просветительская миссия</strong> — стремление сделать сложные знания доступными каждому.</li>
+        <li><strong>Гражданская инициатива</strong> — создание обществ, домов науки, журналов без прямого госзаказа.</li>
+        <li><strong>Наставничество</strong> — передача знаний следующему поколению (Глушко, Королёв, будущие инженеры).</li>
+      </ul>
+      <p style="margin-top:16px;">Именно эта «интеллектуальная почва» позволила теоретическим расчётам Циолковского быстро превратиться в инженерные чертежи, а мечты о звёздах — в реальные ракеты. Без РОЛМ и просветителей советская космонавтика лишилась бы своего главного двигателя: <em>культуры знания</em>.</p>
+    </div>
+
+    <div class="nav-bottom">
+      <a class="nav-btn" href="index.html">← Главная</a>
+      <a class="nav-btn" href="tsiolkovsky.html">Далее: Циолковский →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Технологический прорыв СССР в космосе</span> · РОЛМ и первые просветители · ИТМО · 2026
+</footer>
+
+<script>
+document.getElementById('navTog').addEventListener('click',function(){document.getElementById('main-nav').classList.toggle('open');});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>

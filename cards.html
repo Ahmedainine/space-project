@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>10 доказательных карточек · СССР в космосе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --cream:#f2ebe0;--cream2:#e8dfd2;--cream3:#ddd3c4;
+  --ink:#1a2535;--ink2:#2c3f58;--ink3:#4a6070;
+  --navy:#152033;--navy2:#1e3050;
+  --gold:#a0722a;--gold2:#c49040;--gold3:#e0b870;
+  --blue:#2a4a78;--blue2:#3a5f90;--white:#fdf8f0;
+  --int-bg:#d1e7dd;--int-col:#0f5132;--int-border:#a3cfbb;
+  --ext-bg:#f8d7da;--ext-col:#842029;--ext-border:#f1aeb5;
+  --mix-bg:#fff3cd;--mix-col:#664d03;--mix-border:#ffe083;
+  --ff-display:'Playfair Display','Georgia',serif;
+  --ff-body:'Libre Baskerville','Georgia',serif;
+  --ff-ui:'Inter',-apple-system,sans-serif;
+  --shadow-sm:0 2px 8px rgba(26,37,53,.07);
+  --shadow-md:0 6px 24px rgba(26,37,53,.11);
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;}
+@media(max-width:820px){.nav-toggle{display:block;}.nav-links{display:none;}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}}
+.page-hero{min-height:38vh;display:flex;align-items:flex-end;padding:100px 24px 60px;background:linear-gradient(160deg,#0f1f35 0%,#152033 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(42,74,120,.3),transparent);}
+.page-hero-body{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.page-chip{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:6px 18px;border-radius:2px;background:rgba(192,160,80,.07);text-transform:uppercase;display:inline-block;margin-bottom:20px;}
+.page-h1{font-family:var(--ff-display);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;color:#ede0ca;line-height:1.05;margin-bottom:14px;}
+.page-h1 em{color:#c8a050;font-style:italic;}
+.page-sub{font-size:.95rem;color:rgba(192,170,130,.7);font-style:italic;max-width:580px;}
+.breadcrumb{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.1em;color:rgba(192,160,80,.4);text-transform:uppercase;margin-bottom:16px;}
+.breadcrumb a{color:rgba(192,160,80,.5);}
+section{padding:72px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:16px;}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.sec-intro{font-size:.95rem;color:var(--ink3);line-height:1.9;max-width:700px;margin-bottom:40px;}
+
+/* LEGEND */
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
+.badge{display:inline-block;padding:.28rem .8rem;border-radius:20px;font-family:var(--ff-ui);font-size:.7rem;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .2s;}
+.badge.internal{background:var(--int-bg);color:var(--int-col);border:1px solid var(--int-border);}
+.badge.external{background:var(--ext-bg);color:var(--ext-col);border:1px solid var(--ext-border);}
+.badge.mixed{background:var(--mix-bg);color:var(--mix-col);border:1px solid var(--mix-border);}
+.badge.filter-btn{font-size:.66rem;padding:.25rem .7rem;}
+.badge.filter-btn.active-filter{box-shadow:0 0 0 2px currentColor;}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin:0 0 48px;}
+.evidence-card{background:var(--white);border:1px solid rgba(26,37,53,.1);border-radius:6px;padding:24px 26px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,opacity .4s;}
+.evidence-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.evidence-card.hidden-card{display:none;}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.card-num{font-family:var(--ff-display);font-size:2rem;font-weight:700;color:rgba(42,74,120,.12);line-height:1;flex-shrink:0;}
+.card-title{font-family:var(--ff-display);font-size:.98rem;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:10px;}
+.card-desc{font-size:.82rem;color:var(--ink3);line-height:1.8;margin-bottom:14px;}
+.card-img{width:100%;height:140px;object-fit:cover;border-radius:3px;margin-bottom:14px;}
+.hyp-link{background:rgba(42,74,120,.05);border-left:3px solid var(--blue);padding:.7rem .9rem;border-radius:0 4px 4px 0;font-size:.78rem;color:var(--ink2);line-height:1.7;}
+.hyp-link strong{color:var(--blue);}
+
+/* CONCLUSION */
+.conclusion-box{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:6px;padding:36px 40px;margin-top:48px;color:#e8ddd0;}
+.conclusion-box h3{font-family:var(--ff-display);font-size:1.2rem;font-weight:700;color:#ede0ca;margin-bottom:14px;}
+.conclusion-box p{font-size:.88rem;color:rgba(232,221,208,.75);line-height:1.9;}
+.conclusion-box strong{color:var(--gold3);}
+.conclusion-box em{color:rgba(232,221,208,.9);}
+.stat-row{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 0;}
+.stat-item{text-align:center;flex:1 1 100px;}
+.stat-num{font-family:var(--ff-display);font-size:2.5rem;font-weight:700;line-height:1;}
+.stat-num.int{color:var(--int-bg);}
+.stat-num.mix{color:var(--mix-bg);}
+.stat-num.ext{color:var(--ext-bg);}
+.stat-label{font-family:var(--ff-ui);font-size:.6rem;letter-spacing:.1em;color:rgba(232,221,208,.5);text-transform:uppercase;margin-top:4px;}
+
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-ui);font-size:.66rem;letter-spacing:.1em;color:var(--blue);border:1.5px solid rgba(42,74,120,.3);padding:11px 20px;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+@media(max-width:780px){section{padding:52px 16px;}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">СССР · <b>Космос</b></a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="prehistory.html">РОЛМ</a>
+      <a href="tsiolkovsky.html">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html">Контекст</a>
+      <a href="museum.html">Музей</a>
+      <a href="cards.html" class="active">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-body">
+    <div class="breadcrumb"><a href="index.html">Главная</a> · Раздел VII</div>
+    <div class="page-chip">Глава VII · Доказательная база</div>
+    <h1 class="page-h1">10 доказательных карточек:<br><em>Внутренние vs Внешние</em></h1>
+    <p class="page-sub">Каждое ключевое событие советской космонавтики классифицировано по степени влияния внутренних и внешних стимулов.</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Методология · Гипотеза</div>
+    <h2 class="sec-h2 rv">Классификация <em>факторов</em></h2>
+    <p class="sec-intro rv">Каждое событие в истории советской космонавтики можно классифицировать по степени влияния внутренних (научный интерес, просвещение, инженерный энтузиазм) и внешних (военные заказы, политическое давление, гонка престижа) факторов. Ниже — 10 карточек, которые наглядно демонстрируют, как внутренние стимулы создали фундамент, а внешние — лишь ускорили реализацию.</p>
+
+    <!-- FILTER BAR -->
+    <div class="legend rv" id="filterBar">
+      <span class="badge filter-btn internal active-filter" data-filter="internal" onclick="filterCards('internal',this)">🔵 Внутренний</span>
+      <span class="badge filter-btn external active-filter" data-filter="external" onclick="filterCards('external',this)">🔴 Внешний</span>
+      <span class="badge filter-btn mixed active-filter" data-filter="mixed" onclick="filterCards('mixed',this)">🟡 Смешанный</span>
+      <span class="badge filter-btn" style="background:var(--cream2);color:var(--ink3);border:1px solid rgba(26,37,53,.15);" onclick="showAll()">Все</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+
+      <!-- CARD 1 -->
+      <article class="evidence-card rv" data-type="internal">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">01</span>
+        </div>
+        <img src="tsiolkovsky.jpg" alt="Циолковский" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1903: Статья Циолковского «Исследование мировых пространств...»</div>
+        <p class="card-desc">Впервые математически доказано, что ракета — единственный аппарат, способный преодолеть земное притяжение в вакууме. Выведена формула зависимости скорости от массы топлива. Работа опубликована в научном журнале без какого-либо государственного заказа.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Чистый научный интерес глухого учителя из Калуги заложил теоретический базис всей космической программы за 54 года до Спутника-1.</div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="evidence-card rv" data-type="internal" style="transition-delay:.05s">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">02</span>
+        </div>
+        <img src="rolm_journal.jpg" alt="РОЛМ" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1909: Основание РОЛМ</div>
+        <p class="card-desc">Русское Общество Любителей Мироведения объединило учёных, педагогов и энтузиастов вокруг астрономии и геофизики. Имело устав, эмблему (крылатое солнце), журнал и гимн. Действовало как просветительская платформа.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Общественная инициатива создала интеллектуальную среду, превратившую фантазию о космосе в научную программу.</div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="evidence-card rv" data-type="internal" style="transition-delay:.1s">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">03</span>
+        </div>
+        <img src="zander.jpg" alt="ГИРД Цандер" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1931: Создание МосГИРД при Осоавиахиме</div>
+        <p class="card-desc">Молодёжная организация энтузиастов: Цандер, Королёв, Тихонравов, Победоносцев. Чертежи чертились по ночам, кислород покупали на личные средства, испытания вели в гаражах и на пустырях.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Никакого военного ТЗ или госфинансирования на старте. Двигатель — вера в осуществимость полёта и инженерная страсть.</div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="evidence-card rv" data-type="internal" style="transition-delay:.15s">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">04</span>
+        </div>
+        <img src="256pxSputnik_asm.jpg" alt="ГИРД старт" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1933: Запуск ГИРД-09 и ГИРД-Х</div>
+        <p class="card-desc">17.08.1933 — первая в СССР ракета на гибридном топливе (кислород + бензин, 400 м). 25.11.1933 — первая жидкостная ракета (кислород + спирт, тяга 0,7 кН). Оба старта — в рамках общественной/полугосударственной структуры.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Инженерный прорыв состоялся до массовой милитаризации отрасли. Технология опередила политический запрос.</div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="evidence-card rv" data-type="internal" style="transition-delay:.2s">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">05</span>
+        </div>
+        <img src="glushko.jpg" alt="Глушко ЭРД" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1932–1933: Разработка ЭРД в ГДЛ (Глушко)</div>
+        <p class="card-desc">Первые в мире испытания электрических ракетных двигателей в Иоанновском равелине. Принцип: разряд конденсатора испаряет проволоку/ртуть, создавая тягу. Чертежи легли в основу двигателей «Зонд-2» (1964).</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Фундаментальное исследование без военного заказа. Технология 2040 года, рождённая из научного любопытства в 1930-х.</div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="evidence-card rv" data-type="mixed">
+        <div class="card-header">
+          <span class="badge mixed">Смешанный</span>
+          <span class="card-num">06</span>
+        </div>
+        <img src="tikhomirov.jpg" alt="ГДЛ" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1921–1928: ГДЛ — от пороховых мин к баллистике</div>
+        <p class="card-desc">Лаборатория Тихомирова стартовала с военного заказа на бездымные пороховые шашки. Но быстро трансформировалась: Филиппов и Сериков создали ПТП, Граве написал пятитомник по баллистике, Глушко проектировал управляемые ракеты РЛА.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Внешний заказ дал старт, но внутренние стимулы расширили горизонты далеко за рамки артиллерии.</div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="evidence-card rv" data-type="external" style="transition-delay:.05s">
+        <div class="card-header">
+          <span class="badge external">Внешний</span>
+          <span class="card-num">07</span>
+        </div>
+        <img src="katyusha.jpg" alt="Катюши" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1941–1945: Боевое применение «Катюш» (БМ-13)</div>
+        <p class="card-desc">Массовое производство реактивных снарядов на ПТП, разработанном в ГДЛ. Установка залпового огня стала символом Победы. Инженеры работали в условиях фронтового заказа и жёстких сроков.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Внешний фактор (война) ускорил серийное производство, но реактивная схема была заложена внутренними исследованиями 1920-х.</div>
+      </article>
+
+      <!-- CARD 8 -->
+      <article class="evidence-card rv" data-type="mixed" style="transition-delay:.1s">
+        <div class="card-header">
+          <span class="badge mixed">Смешанный</span>
+          <span class="card-num">08</span>
+        </div>
+        <img src="sputnik.jpg" alt="Спутник-1 и Гагарин" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1957–1961: Спутник-1 и полёт Гагарина</div>
+        <p class="card-desc">Запуск первого ИСЗ и первого человека в космос. Научный прорыв на базе ОКБ-1 Королёва. Политический престиж и холодная война дали беспрецедентный бюджет и ускорили подготовку.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Внешнее давление ускорило реализацию, но полёт стал возможен только благодаря внутренней инженерной школе, созданной десятилетиями ранее.</div>
+      </article>
+
+      <!-- CARD 9 -->
+      <article class="evidence-card rv" data-type="external" style="transition-delay:.15s">
+        <div class="card-header">
+          <span class="badge external">Внешний</span>
+          <span class="card-num">09</span>
+        </div>
+        <img src="vanguard_explosion.jpg" alt="Лунная гонка" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1969: Лунная гонка (Н-1 vs Saturn V)</div>
+        <p class="card-desc">Прямое соревнование сверхдержав. СССР разрабатывал Н-1, но программа закрыта в 1974 из-за недостатка финансирования, сложности синхронизации 30 двигателей НК-15 и отсутствия стендовых испытаний.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Внешний стимул (гонка престижа) подтолкнул к рискованному проекту. Отсутствие глубокой внутренней проработки привело к провалу.</div>
+      </article>
+
+      <!-- CARD 10 -->
+      <article class="evidence-card rv" data-type="internal" style="transition-delay:.2s">
+        <div class="card-header">
+          <span class="badge internal">Внутренний</span>
+          <span class="card-num">10</span>
+        </div>
+        <img src="IMG_3255.jpeg" alt="Музей ГДЛ" class="card-img" onerror="this.style.display='none'">
+        <div class="card-title">1973: Открытие Музея ГДЛ в Иоанновском равелине</div>
+        <p class="card-desc">Музей создан не по госприказу, а по инициативе ветеранов и академика Глушко. Инженеры своими руками восстановили чертежи, установили высоковольтную установку ЭРД и оформили экспозицию в память о коллегах.</p>
+        <div class="hyp-link"><strong>Связь с гипотезой:</strong> Ярчайший пример внутреннего стимула: сохранение наследия, передача знаний, культура памяти. Космос покорялся не только металлом, но и верой в своё дело.</div>
+      </article>
+
+    </div><!-- end cards-grid -->
+
+    <!-- CONCLUSION -->
+    <div class="conclusion-box rv">
+      <h3>💡 Итоговый вывод по карточкам</h3>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num int">7</div>
+          <div class="stat-label">Внутренние</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num mix">2</div>
+          <div class="stat-label">Смешанные</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num ext">1</div>
+          <div class="stat-label">Внешние</div>
+        </div>
+      </div>
+      <p style="margin-top:20px;">Из 10 ключевых событий <strong>7 относятся к внутренним стимулам</strong>, 2 — к смешанным (где внутренняя культура расширила внешний заказ), и только 1 — к чистому внешнему фактору (лунная гонка). Это подтверждает рабочую гипотезу: советская космонавтика родилась из <em>научного энтузиазма, просвещения и инженерной страсти</em>, а политическое и военное давление лишь <strong>ускорили</strong> уже созревшую технологию.</p>
+    </div>
+
+    <div class="nav-bottom">
+      <a href="museum.html" class="nav-btn rv">← Музей</a>
+      <a href="test.html" class="nav-btn rv">Проверить знания →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>СССР · Космос</span> · ИТМО 2026 · Все материалы созданы в образовательных целях
+</footer>
+
+<script>
+const nav=document.getElementById('main-nav');
+const tog=document.getElementById('navTog');
+tog.addEventListener('click',()=>nav.classList.toggle('open'));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open');});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+let activeFilters=new Set(['internal','external','mixed']);
+function filterCards(type,btn){
+  if(activeFilters.has(type)){
+    activeFilters.delete(type);
+    btn.classList.remove('active-filter');
+  } else {
+    activeFilters.add(type);
+    btn.classList.add('active-filter');
+  }
+  applyFilters();
+}
+function showAll(){
+  activeFilters=new Set(['internal','external','mixed']);
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.add('active-filter'));
+  applyFilters();
+}
+function applyFilters(){
+  document.querySelectorAll('.evidence-card').forEach(card=>{
+    const t=card.dataset.type;
+    card.classList.toggle('hidden-card',!activeFilters.has(t));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>Циолковский · Теоретический фундамент</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{--cream:#f2ebe0;--cream2:#e8dfd2;--cream3:#ddd3c4;--ink:#1a2535;--ink2:#2c3f58;--ink3:#4a6070;--navy:#152033;--navy2:#1e3050;--gold:#a0722a;--gold2:#c49040;--gold3:#e0b870;--blue:#2a4a78;--blue2:#3a5f90;--white:#fdf8f0;--ff-display:'Playfair Display','Georgia',serif;--ff-body:'Libre Baskerville','Georgia',serif;--ff-ui:'Inter',-apple-system,sans-serif;--shadow-sm:0 2px 8px rgba(26,37,53,.07);--shadow-md:0 6px 24px rgba(26,37,53,.11);}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;}
+@media(max-width:820px){.nav-toggle{display:block;}.nav-links{display:none;}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}}
+.page-hero{min-height:40vh;display:flex;align-items:flex-end;padding:100px 24px 60px;background:linear-gradient(160deg,#152033 0%,#0c1825 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(42,74,120,.3),transparent);}
+.page-hero-body{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.page-chip{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:6px 18px;border-radius:2px;background:rgba(192,160,80,.07);text-transform:uppercase;display:inline-block;margin-bottom:20px;}
+.page-h1{font-family:var(--ff-display);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;color:#ede0ca;line-height:1.05;margin-bottom:14px;}
+.page-h1 em{color:#c8a050;font-style:italic;}
+.page-sub{font-size:.95rem;color:rgba(192,170,130,.7);font-style:italic;max-width:580px;}
+.breadcrumb{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.1em;color:rgba(192,160,80,.4);text-transform:uppercase;margin-bottom:16px;}
+.breadcrumb a{color:rgba(192,160,80,.5);}
+section{padding:72px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+section.dark{background:linear-gradient(160deg,#152033 0%,#0f1f35 100%);color:#e8ddd0;}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.dark .sec-tag{color:var(--gold3);}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:16px;}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.dark .sec-h2{color:#ede0ca;}
+.dark .sec-h2 em{color:#c8a050;}
+.sec-intro{font-size:.95rem;color:var(--ink3);line-height:1.9;max-width:700px;margin-bottom:48px;}
+.dark .sec-intro{color:rgba(232,221,208,.65);}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+.page-body-text{font-size:.92rem;color:var(--ink3);line-height:1.9;margin-bottom:18px;}
+.page-body-text strong{color:var(--blue);}
+
+/* ── PORTRAIT HERO (editorial magazine style) ── */
+.portrait-hero{
+  display:grid;
+  grid-template-columns:420px 1fr;
+  min-height:520px;
+  margin-bottom:56px;
+  position:relative;
+  overflow:hidden;
+  border-radius:4px;
+  box-shadow:0 20px 60px rgba(26,37,53,.18);
+}
+/* dark navy panel fills entire right side and bleeds slightly under image */
+.portrait-hero::before{
+  content:'';
+  position:absolute;
+  inset:0 0 0 340px;
+  background:linear-gradient(135deg,#152033 0%,#0f1e33 100%);
+  z-index:0;
+}
+.portrait-hero-img{
+  position:relative;
+  z-index:1;
+  overflow:hidden;
+  background:linear-gradient(180deg,#1a2e48 0%,#0c1825 100%);
+}
+.portrait-hero-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  filter:sepia(15%) contrast(1.08) brightness(.88);
+  transition:transform .8s ease, filter .8s ease;
+}
+.portrait-hero:hover .portrait-hero-img img{
+  transform:scale(1.04);
+  filter:sepia(8%) contrast(1.1) brightness(.93);
+}
+/* gradient blending image → text panel */
+.portrait-hero-img::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right, transparent 45%, rgba(15,30,51,.96) 100%),
+             linear-gradient(to bottom, transparent 70%, rgba(10,18,30,.6) 100%);
+  pointer-events:none;
+}
+/* year watermark on the image */
+.portrait-hero-img::before{
+  content:'1857';
+  position:absolute;
+  bottom:20px;
+  left:18px;
+  font-family:var(--ff-display);
+  font-size:4rem;
+  font-weight:900;
+  color:rgba(192,160,80,.12);
+  letter-spacing:-.02em;
+  line-height:1;
+  z-index:2;
+  pointer-events:none;
+  user-select:none;
+}
+.portrait-hero-body{
+  position:relative;
+  z-index:1;
+  padding:52px 48px 52px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+}
+/* vertical gold rule on left of body */
+.portrait-hero-body::before{
+  content:'';
+  position:absolute;
+  left:0; top:48px; bottom:48px;
+  width:2px;
+  background:linear-gradient(to bottom,transparent,rgba(192,160,80,.5) 30%,rgba(192,160,80,.5) 70%,transparent);
+}
+.portrait-tag{
+  font-family:var(--ff-ui);font-size:.5rem;letter-spacing:.22em;
+  color:var(--gold3);text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.portrait-tag::after{content:'';height:1px;width:48px;background:rgba(224,184,112,.3);}
+.portrait-name{
+  font-family:var(--ff-display);font-size:clamp(1.4rem,2.2vw,2rem);
+  font-weight:700;color:#ede0ca;line-height:1.15;margin-bottom:6px;
+}
+.portrait-dates{
+  font-family:var(--ff-ui);font-size:.65rem;
+  color:rgba(192,160,80,.45);letter-spacing:.08em;margin-bottom:24px;
+}
+.portrait-text{
+  font-size:.875rem;color:rgba(232,221,208,.68);line-height:1.92;
+}
+.portrait-text strong{color:rgba(232,221,208,.92);}
+@media(max-width:760px){
+  .portrait-hero{grid-template-columns:1fr;min-height:unset;}
+  .portrait-hero::before{inset:260px 0 0 0;}
+  .portrait-hero-img{min-height:300px;height:300px;}
+  .portrait-hero-img::after{background:linear-gradient(to bottom,transparent 50%,rgba(15,30,51,.97) 100%);}
+  .portrait-hero-body{padding:32px 24px 36px;}
+  .portrait-hero-body::before{display:none;}
+}
+
+/* ── HOUSE PHOTO — editorial strip ── */
+.house-strip{
+  position:relative;
+  margin:48px -0px 0;
+  overflow:hidden;
+  border-radius:3px;
+  height:360px;
+  box-shadow:0 16px 48px rgba(26,37,53,.18);
+}
+.house-strip img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+  display:block;
+  filter:sepia(18%) contrast(1.08) brightness(.8);
+  transition:transform .9s ease;
+}
+.house-strip:hover img{transform:scale(1.04);}
+.house-strip::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(15,25,40,.4) 0%,transparent 25%,transparent 60%,rgba(10,18,30,.82) 100%);
+  z-index:1;
+  pointer-events:none;
+}
+.house-strip-label{
+  position:absolute;
+  bottom:22px;
+  left:28px;
+  right:28px;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+}
+.house-strip-label span{
+  font-family:var(--ff-ui);font-size:.54rem;
+  letter-spacing:.16em;color:rgba(232,221,208,.75);
+  text-transform:uppercase;
+}
+.house-strip-label em{
+  font-family:var(--ff-display);font-style:italic;
+  font-size:.82rem;color:rgba(192,160,80,.7);
+}
+.house-strip.no-img{
+  background:linear-gradient(135deg,#1a2e48,#0c1825);
+  display:flex;align-items:center;justify-content:center;
+}
+.house-strip.no-img::after{
+  content:'Калуга · Дом-музей К.Э. Циолковского';
+  font-family:var(--ff-display);font-size:1.1rem;
+  color:rgba(192,160,80,.25);letter-spacing:.15em;
+  text-align:center;padding:0 40px;
+}
+
+/* ── FILM SECTION — cinematic layout ── */
+.film-feature{
+  display:grid;
+  grid-template-columns:1fr 400px;
+  gap:0;
+  margin-bottom:36px;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 16px 48px rgba(26,37,53,.13);
+  background:var(--white);
+  border:1px solid rgba(26,37,53,.08);
+}
+.film-text-col{
+  padding:40px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-right:1px solid rgba(26,37,53,.07);
+}
+.film-img-col{
+  position:relative;
+  overflow:hidden;
+  background:var(--cream3);
+  min-height:320px;
+}
+.film-img-col img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  display:block;
+  filter:sepia(25%) contrast(1.08) brightness(.85);
+  transition:transform .7s ease, filter .7s ease;
+}
+.film-feature:hover .film-img-col img{
+  transform:scale(1.05);
+  filter:sepia(12%) contrast(1.1) brightness(.9);
+}
+.film-img-col::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to left,transparent 50%,rgba(253,248,240,.12) 100%),
+             linear-gradient(to bottom,rgba(10,18,30,.3) 0%,transparent 25%,transparent 75%,rgba(10,18,30,.5) 100%);
+  pointer-events:none;
+}
+.film-img-col .film-badge{
+  position:absolute;
+  top:18px;right:18px;
+  background:rgba(21,32,51,.85);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(192,160,80,.3);
+  padding:8px 14px;
+  border-radius:2px;
+  font-family:var(--ff-ui);
+  font-size:.5rem;
+  letter-spacing:.18em;
+  color:var(--gold3);
+  text-transform:uppercase;
+  z-index:2;
+}
+@media(max-width:760px){
+  .film-feature{grid-template-columns:1fr;}
+  .film-img-col{min-height:220px;height:220px;}
+  .film-text-col{padding:28px 24px;}
+  .house-strip{height:200px;}
+}
+
+/* ── FORMULA BLOCK — manuscript / engraved style ── */
+.formula-block{
+  position:relative;
+  margin:40px 0 48px;
+  overflow:hidden;
+  border-radius:4px;
+  box-shadow:0 16px 56px rgba(26,37,53,.2);
+}
+.formula-block h3{display:none;}
+
+.formula-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:340px;
+}
+
+/* LEFT — dark engraved panel */
+.formula-left{
+  background:linear-gradient(145deg,#0c1825 0%,#152033 60%,#0a1520 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:52px 44px;
+  position:relative;
+  overflow:hidden;
+}
+.formula-left::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(192,160,80,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(192,160,80,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.formula-left::after{
+  content:'';
+  position:absolute;
+  top:16px;left:16px;right:16px;bottom:16px;
+  border:1px solid rgba(192,160,80,.12);
+  border-radius:2px;
+  pointer-events:none;
+}
+.formula-year{
+  font-family:var(--ff-ui);
+  font-size:.5rem;
+  letter-spacing:.25em;
+  color:rgba(192,160,80,.55);
+  text-transform:uppercase;
+  margin-bottom:28px;
+  position:relative;
+  z-index:1;
+}
+
+/* ── THE EQUATION ── */
+.formula-eq{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  position:relative;
+  z-index:1;
+  text-shadow:0 0 40px rgba(192,160,80,.15);
+}
+.eq-part{
+  font-family:'Georgia',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700;
+  color:#e8d8b0;
+  line-height:1;
+  letter-spacing:.02em;
+}
+.eq-op{
+  font-family:'Georgia',serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:400;
+  color:rgba(232,216,176,.55);
+  margin:0 10px;
+  line-height:1;
+}
+/* the ln · fraction unit */
+.eq-ln-frac{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.eq-ln{
+  font-family:'Georgia',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700;
+  color:#e8d8b0;
+  line-height:1;
+  letter-spacing:.01em;
+}
+/* fraction container */
+.eq-frac{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  margin-left:4px;
+}
+.eq-frac-num,
+.eq-frac-den{
+  font-family:'Georgia',serif;
+  font-weight:700;
+  color:#e8d8b0;
+  font-size:clamp(1.1rem,2vw,1.6rem);
+  line-height:1.1;
+  padding:0 6px;
+}
+.eq-frac-bar{
+  width:100%;
+  height:2.5px;
+  background:rgba(232,216,176,.7);
+  border-radius:1px;
+  margin:3px 0;
+}
+
+.formula-caption{
+  margin-top:28px;
+  font-family:var(--ff-ui);
+  font-size:.5rem;
+  letter-spacing:.16em;
+  color:rgba(192,160,80,.45);
+  text-align:center;
+  text-transform:uppercase;
+  position:relative;
+  z-index:1;
+}
+.formula-watermark{
+  position:absolute;
+  bottom:-10px;right:-10px;
+  font-family:var(--ff-display);
+  font-size:8rem;
+  font-weight:900;
+  color:rgba(192,160,80,.04);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+  letter-spacing:-.05em;
+}
+
+/* RIGHT — cream legend panel */
+.formula-right{
+  background:linear-gradient(145deg,#f5ede0 0%,#ede3d4 100%);
+  padding:48px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-left:1px solid rgba(26,37,53,.08);
+  position:relative;
+}
+.formula-right::before{
+  content:'Легенда';
+  position:absolute;
+  top:28px;right:28px;
+  font-family:var(--ff-ui);
+  font-size:.5rem;
+  letter-spacing:.2em;
+  color:rgba(160,114,42,.3);
+  text-transform:uppercase;
+}
+.formula-vars{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-bottom:28px;
+}
+.formula-var{
+  display:grid;
+  grid-template-columns:40px 1fr;
+  gap:14px;
+  align-items:start;
+}
+.formula-var-sym{
+  font-family:'Georgia',serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--blue);
+  line-height:1;
+  padding-top:2px;
+}
+.formula-var-def{
+  font-size:.8rem;
+  color:var(--ink3);
+  line-height:1.65;
+  border-left:2px solid rgba(42,74,120,.15);
+  padding-left:12px;
+}
+.formula-var-def strong{color:var(--ink2);}
+.formula-note{
+  font-size:.78rem;
+  color:var(--ink3);
+  line-height:1.8;
+  padding-top:20px;
+  border-top:1px solid rgba(26,37,53,.1);
+}
+.formula-note strong{color:var(--blue);}
+.formula-note em{color:var(--gold);font-style:normal;}
+
+@media(max-width:760px){
+  .formula-inner{grid-template-columns:1fr;}
+  .formula-left{padding:40px 28px;min-height:240px;}
+  .formula-right{padding:32px 28px;}
+}
+
+/* ── PREDICTIONS — editorial numbered list ── */
+.pred-grid{display:flex;flex-direction:column;gap:0;margin:32px 0;}
+.pred-card{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:0;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid rgba(26,37,53,.08);
+  padding:28px 0;
+  border-radius:0;
+  box-shadow:none;
+  transition:background .2s;
+}
+.pred-card:first-child{border-top:1px solid rgba(26,37,53,.08);}
+.pred-card:hover{background:rgba(42,74,120,.03);}
+.pred-num{
+  font-family:var(--ff-display);
+  font-size:2.8rem;
+  font-weight:900;
+  color:rgba(42,74,120,.1);
+  line-height:1;
+  padding-top:4px;
+  padding-left:4px;
+  transition:color .3s;
+}
+.pred-card:hover .pred-num{color:rgba(42,74,120,.2);}
+.pred-body{padding:4px 0 4px 16px;border-left:2px solid rgba(42,74,120,.12);transition:border-color .3s;}
+.pred-card:hover .pred-body{border-left-color:var(--blue);}
+.pred-card h4{
+  font-family:var(--ff-display);
+  font-size:1rem;
+  font-weight:700;
+  color:var(--blue);
+  margin-bottom:6px;
+  line-height:1.2;
+}
+.pred-card p{font-size:.85rem;color:var(--ink3);line-height:1.78;}
+.pred-card strong{color:var(--ink2);}
+.pred-realized{
+  display:inline-block;
+  margin-top:8px;
+  font-family:var(--ff-ui);
+  font-size:.5rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#4a9660;
+  background:rgba(74,150,96,.08);
+  border:1px solid rgba(74,150,96,.2);
+  padding:3px 10px;
+  border-radius:2px;
+}
+@media(max-width:600px){
+  .pred-card{grid-template-columns:52px 1fr;}
+  .pred-num{font-size:2rem;}
+}
+
+.realization-box{background:rgba(42,120,74,.06);border-left:4px solid #4a9660;border-radius:0 4px 4px 0;padding:22px 26px;margin:28px 0;}
+.realization-box h3{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:#4a9660;margin-bottom:10px;}
+.realization-box p{font-size:.87rem;color:var(--ink3);line-height:1.85;}
+.realization-box strong{color:var(--ink2);}
+
+.quote-juravlev{border-left:4px solid rgba(160,114,42,.4);padding:18px 22px;font-style:italic;background:rgba(160,114,42,.04);margin:28px 0;border-radius:0 4px 4px 0;}
+.quote-juravlev p{font-size:.9rem;color:var(--ink2);line-height:1.85;}
+.quote-juravlev cite{font-size:.76rem;color:var(--ink3);font-style:normal;display:block;margin-top:8px;}
+
+.hyp-box{background:var(--navy);border-left:4px solid var(--gold2);border-radius:2px;padding:28px 34px;margin-top:48px;}
+.hyp-box h3{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:#ede0ca;margin-bottom:14px;}
+.hyp-box p{font-size:.88rem;color:rgba(232,221,208,.7);line-height:1.88;}
+.hyp-box ul{padding-left:0;list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+.hyp-box li{font-size:.86rem;color:rgba(232,221,208,.65);line-height:1.7;padding-left:20px;position:relative;}
+.hyp-box li::before{content:'▶';position:absolute;left:0;color:var(--gold3);font-size:.55rem;top:4px;}
+.hyp-box strong{color:var(--gold3);}
+.hyp-box em{color:rgba(232,221,208,.85);}
+
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-ui);font-size:.66rem;letter-spacing:.1em;color:var(--blue);border:1.5px solid rgba(42,74,120,.3);padding:11px 20px;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+@media(max-width:780px){section{padding:52px 16px;}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">СССР · <b>Космос</b></a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="prehistory.html">РОЛМ</a>
+      <a href="tsiolkovsky.html" class="active">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html">Контекст</a>
+      <a href="museum.html">Музей</a>
+      <a href="cards.html">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-body">
+    <div class="breadcrumb"><a href="index.html">Главная</a> · Раздел II</div>
+    <div class="page-chip">Глава II · Теоретический фундамент</div>
+    <h1 class="page-h1">К.Э. Циолковский —<br><em>уравнение всего</em></h1>
+    <p class="page-sub">Космическая эра началась не на полигонах, а в тишине провинциального дома, где учитель превратил мечту в математическую модель.</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">1857 — 1935</div>
+    <h2 class="sec-h2 rv">Глухой учитель из Калуги,<br>изменивший <em>историю</em></h2>
+
+    <div class="portrait-hero rv">
+      <div class="portrait-hero-img">
+        <img src="Konstantin_Tsiolkovsky_in_1934_by_N_A_Mozhaykin.jpg" alt="Циолковский"
+             onerror="this.src='tsiolkovsky.jpg';this.onerror=function(){this.style.display='none';}">
+      </div>
+      <div class="portrait-hero-body">
+        <div class="portrait-tag">Основоположник теоретической космонавтики</div>
+        <div class="portrait-name">Константин Эдуардович Циолковский</div>
+        <div class="portrait-dates">1857 — 1935 · Калуга</div>
+        <div class="portrait-text">
+          Космическая эра началась не на полигонах и не в секретных лабораториях. Её запустил учитель математики из Калуги, который в тишине провинциального дома превратил мечту о звёздах в строгую математическую модель. Константин Эдуардович Циолковский доказал: <strong>космос покоряется не магией, а формулой</strong>. Его расчёты стали фундаментом, на котором до сих пор строятся все ракеты мира.
+          <br><br>
+          Он работал <strong>не по государственному заказу</strong> — из научного и философского интереса, без финансирования и академических должностей. Внутренние стимулы существовали <strong>за полвека до холодной войны</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-tag rv">1903 год</div>
+    <h2 class="sec-h2 rv" style="font-size:clamp(1.5rem,3vw,2.2rem);">Первое математическое <em>доказательство</em></h2>
+
+    <p class="page-body-text rv">В майском выпуске журнала <strong>«Научное обозрение»</strong> была опубликована статья <em>«Исследование мировых пространств реактивными приборами»</em>. В ней впервые в истории было строго доказано: единственный аппарат, способный преодолеть земное притяжение в безвоздушном пространстве, — <strong>ракета</strong>. Циолковский показал, что реактивная тяга не зависит от внешней среды, а значит, полёт в космос физически возможен.</p>
+
+    <div class="formula-block rv">
+      <div class="formula-inner">
+        <div class="formula-left">
+          <div class="formula-year">Выведена 22 мая 1897 · Опубликована 1903</div>
+          <div class="formula-eq">
+            <span class="eq-part">V</span>
+            <span class="eq-op">=</span>
+            <span class="eq-part">u</span>
+            <span class="eq-op">·</span>
+            <span class="eq-ln-frac">
+              <span class="eq-ln">ln</span>
+              <span class="eq-frac">
+                <span class="eq-frac-num">M<sub style="font-size:.6em;color:rgba(232,216,176,.8);">0</sub></span>
+                <span class="eq-frac-bar"></span>
+                <span class="eq-frac-den">M<sub style="font-size:.6em;color:rgba(232,216,176,.8);">k</sub></span>
+              </span>
+            </span>
+          </div>
+          <div class="formula-caption">Уравнение Мещерского — Циолковского</div>
+          <div class="formula-watermark">∞</div>
+        </div>
+        <div class="formula-right">
+          <div class="formula-vars">
+            <div class="formula-var">
+              <div class="formula-var-sym">V</div>
+              <div class="formula-var-def"><strong>Конечная скорость</strong> ракеты после выгорания топлива</div>
+            </div>
+            <div class="formula-var">
+              <div class="formula-var-sym">u</div>
+              <div class="formula-var-def"><strong>Скорость истечения</strong> продуктов сгорания (удельный импульс)</div>
+            </div>
+            <div class="formula-var">
+              <div class="formula-var-sym">M₀</div>
+              <div class="formula-var-def"><strong>Стартовая масса</strong> — ракета с полным запасом топлива</div>
+            </div>
+            <div class="formula-var">
+              <div class="formula-var-sym">Mₖ</div>
+              <div class="formula-var-def"><strong>Конечная масса</strong> — ракета после выгорания всего топлива</div>
+            </div>
+          </div>
+          <div class="formula-note">
+            Физический смысл: для разгона необходимо <em>непрерывно сбрасывать</em> отработавшую массу. Это стало основой <strong>многоступенчатых ракет</strong> и концепции «космического поезда» (1926). Без этого уравнения не было бы ни одной ракеты в истории.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="house-strip rv" id="houseStrip">
+      <img src="tsiolkovsky_house_kaluga.jpg" alt="Дом Циолковского в Калуге"
+           onerror="document.getElementById('houseStrip').classList.add('no-img');this.style.display='none'">
+      <div class="house-strip-label">
+        <span>Калуга · Дом-музей К.Э. Циолковского</span>
+        <em>«Здесь рождалась Вселенная»</em>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">«Космический рейс» · 1935</div>
+    <h2 class="sec-h2 rv">Наука встречается <em>с кино</em></h2>
+
+    <div class="film-feature rv">
+      <div class="film-text-col">
+        <p class="page-body-text">В 1935 году молодой режиссёр <strong>Василий Журавлёв</strong> начал работу над первым в мире научно-фантастическим фильмом о покорении космоса. Научным консультантом стал сам Циолковский. Специально для съёмок он создал <strong>30 детальных чертежей</strong> ракетоплана, скафандров, систем жизнеобеспечения и быта в невесомости. Позже эти эскизы были объединены в <strong>«Альбом космических путешествий»</strong> (издан в 1947 году).</p>
+        <p class="page-body-text">Учёный не дожил до премьеры всего четыре месяца. Фильм вышел в январе 1936 года и собрал <strong>20 миллионов зрителей</strong> за первый год проката. Научная сторона картины расценивается экспертами как почти безупречная.</p>
+      </div>
+      <div class="film-img-col">
+        <div class="film-badge">СССР · 1935 · Кино</div>
+        <img src="kosmichesky_reis.jpg" alt="Космический рейс 1935" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <style>@media(max-width:620px){.film-feature{grid-template-columns:1fr!important;}}</style>
+
+    <div class="quote-juravlev rv">
+      <p>«Никогда за свою долгую жизнь я не встречал такого консультанта, не просто знающего предмет, но увлечённого, наделённого ярким, образным, я бы сказал, кинематографическим видением. Он в своём воображении увидел наш фильм ещё раньше нас и повёл нас за собой».</p>
+      <cite>— В. Журавлёв, режиссёр фильма «Космический рейс»</cite>
+    </div>
+
+    <div class="sec-tag rv" style="margin-top:40px;">Предсказания</div>
+    <h2 class="sec-h2 rv" style="font-size:clamp(1.4rem,3vw,2rem);">Предсказания, ставшие <em>инженерными стандартами</em></h2>
+
+    <div class="pred-grid">
+      <div class="pred-card rv">
+        <div class="pred-num">01</div>
+        <div class="pred-body">
+          <h4>Спутник Земли</h4>
+          <p>Вычислил первую космическую скорость <strong>~8 км/с</strong> и период обращения <strong>~5400 секунд</strong> (1,5 часа). Обосновал орбитальный принцип математически — задолго до того, как появилась сама идея запуска.</p>
+          <span class="pred-realized">✓ Реализовано · Спутник-1 · 1957</span>
+        </div>
+      </div>
+      <div class="pred-card rv" style="transition-delay:.06s">
+        <div class="pred-num">02</div>
+        <div class="pred-body">
+          <h4>Скафандр и шлюзование</h4>
+          <p>Описал необходимость герметичного костюма, камеры выравнивания давления и строгого запрета на выход без подготовки. Протокол шлюзования, используемый на МКС, совпадает с его схемами.</p>
+          <span class="pred-realized">✓ Реализовано · «Восток», «Восход» · 1961–65</span>
+        </div>
+      </div>
+      <div class="pred-card rv" style="transition-delay:.12s">
+        <div class="pred-num">03</div>
+        <div class="pred-body">
+          <h4>«Игры на привязи вокруг ракеты»</h4>
+          <p>Нарисовал прообраз страховочных фалов, соединяющих космонавта с кораблём. Подчёркивал: в открытом космосе незакреплённый человек — катастрофа.</p>
+          <span class="pred-realized">✓ Реализовано · Леонов · 18 марта 1965</span>
+        </div>
+      </div>
+      <div class="pred-card rv" style="transition-delay:.18s">
+        <div class="pred-num">04</div>
+        <div class="pred-body">
+          <h4>Быт в невесомости</h4>
+          <p>Изобразил системы питья, хранения продуктов и передвижения внутри корабля в условиях нулевой гравитации. Базовые принципы применяются на МКС по сей день.</p>
+          <span class="pred-realized">✓ Действует · МКС · с 1998</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="realization-box rv">
+      <h3>Реализация: 18 марта 1965 года</h3>
+      <p><strong>Алексей Архипович Леонов</strong> совершил первый в истории выход в открытый космос. Страховочный трос (фал), шлюзовая камера, скафандр «Беркут» — всё работало по схемам, нарисованным Циолковским за 30 лет до этого полёта. Мечта стала протоколом.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv">Вывод по разделу</div>
+    <h2 class="sec-h2 rv">Почему это подтверждает <em>рабочую гипотезу?</em></h2>
+
+    <div class="hyp-box rv">
+      <h3>Циолковский действовал в условиях полной изоляции от государственных заказов</h3>
+      <p>Он был глухим школьным учителем в Калуге, финансируемым из собственных скромных средств. Его двигали исключительно <strong>внутренние стимулы</strong>:</p>
+      <ul>
+        <li><strong>Фундаментальное любопытство</strong> — стремление понять законы движения в вакууме.</li>
+        <li><strong>Философская миссия</strong> — вера в то, что человечество обязано покинуть «колыбель».</li>
+        <li><strong>Научная самостоятельность</strong> — формулы, чертежи и статьи создавались без внешних приказов.</li>
+      </ul>
+      <p style="margin-top:16px;">Внешние факторы (холодная война, гонка вооружений) лишь <em>ускорили</em> инженерную реализацию. Но <strong>теоретический базис, без которого невозможен ни один космический полёт, родился исключительно из внутренней научной страсти</strong>. Без формулы 1897 года и предвидения 1930-х не было бы ни Спутника, ни Гагарина, ни Леонова.</p>
+    </div>
+
+    <div class="nav-bottom">
+      <a class="nav-btn" href="prehistory.html">← РОЛМ</a>
+      <a class="nav-btn" href="pioneers.html">Далее: Конструкторы →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Технологический прорыв СССР в космосе</span> · Теоретический фундамент · ИТМО · 2026
+</footer>
+<script>
+document.getElementById('navTog').addEventListener('click',function(){document.getElementById('main-nav').classList.toggle('open');});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>

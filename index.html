@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f2ebe0">
+<title>Технологический прорыв СССР в космосе · ИТМО 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+:root{
+  --cream:#f2ebe0; --cream2:#e8dfd2; --cream3:#ddd3c4;
+  --ink:#1a2535;   --ink2:#2c3f58;   --ink3:#4a6070;
+  --navy:#152033;  --navy2:#1e3050;  --navy3:#243d62;
+  --gold:#a0722a;  --gold2:#c49040;  --gold3:#e0b870;
+  --blue:#2a4a78;  --blue2:#3a5f90;  --blue3:#6a8fbf;
+  --white:#fdf8f0;
+  --ff-display:'Playfair Display','Georgia',serif;
+  --ff-body:'Libre Baskerville','Georgia',serif;
+  --ff-ui:'Inter',-apple-system,sans-serif;
+  --shadow-sm:0 2px 8px rgba(26,37,53,.07);
+  --shadow-md:0 6px 24px rgba(26,37,53,.11);
+  --shadow-lg:0 16px 48px rgba(26,37,53,.15);
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--ff-ui);cursor:pointer;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(242,235,224,.96);border-bottom:1px solid rgba(26,37,53,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:var(--ff-ui);font-size:.75rem;letter-spacing:.14em;color:var(--blue);font-weight:600;text-transform:uppercase;}
+.nav-brand b{color:var(--gold);}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.08em;color:var(--ink3);padding:5px 9px;border-radius:4px;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover{color:var(--navy);background:rgba(42,74,120,.07);}
+.nav-toggle{display:none;background:none;border:none;padding:6px;color:var(--ink2);font-size:1.2rem;line-height:1;}
+@media(max-width:820px){
+  .nav-toggle{display:block;}
+  .nav-links{display:none;}
+  nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:rgba(242,235,224,.98);padding:10px 16px 16px;border-bottom:1px solid rgba(26,37,53,.1);gap:4px;z-index:999;}
+  nav.open .nav-links a{padding:9px 12px;font-size:.78rem;}
+}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 60% at 50% 75%,rgba(42,74,120,.15) 0%,transparent 70%),linear-gradient(160deg,#152033 0%,#0c1825 55%,#060e18 100%);}
+#starfield{position:absolute;inset:0;pointer-events:none;}
+.orbit{position:absolute;border-radius:50%;pointer-events:none;border:1px solid rgba(192,160,100,.06);animation:ospin 45s linear infinite;}
+.orbit:nth-child(2){width:500px;height:200px;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(72deg);}
+.orbit:nth-child(3){width:740px;height:296px;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(60deg);animation-duration:65s;border-color:rgba(74,127,168,.05);}
+.orbit:nth-child(4){width:1000px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(120deg);animation-duration:90s;}
+@keyframes ospin{from{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(0deg);}to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg);}}
+.hero-body{position:relative;z-index:2;}
+.hero-chip{display:inline-block;font-family:var(--ff-ui);font-size:.6rem;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(192,160,80,.3);padding:7px 22px;margin-bottom:32px;border-radius:2px;background:rgba(192,160,80,.07);animation:fadeUp .9s ease both;text-transform:uppercase;}
+.hero-h1{font-family:var(--ff-display);font-size:clamp(2.8rem,8vw,7rem);font-weight:700;line-height:.97;color:#ede0ca;animation:fadeUp .9s .2s ease both;letter-spacing:-.01em;}
+.hero-h1 em{color:#c8a050;font-style:italic;}
+.hero-sub{font-family:var(--ff-body);font-size:clamp(1rem,2vw,1.22rem);color:rgba(192,170,130,.8);margin:20px auto 12px;font-style:italic;animation:fadeUp .9s .4s ease both;max-width:640px;line-height:1.65;}
+.hero-meta{font-family:var(--ff-ui);font-size:.66rem;color:rgba(192,170,130,.45);letter-spacing:.05em;animation:fadeUp .9s .6s ease both;}
+.hero-meta span{color:rgba(192,160,80,.65);}
+.hero-stats{display:flex;gap:52px;margin-top:58px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .8s ease both;}
+.stat{text-align:center;}
+.stat-n{font-family:var(--ff-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;color:#c8a050;line-height:1;display:block;}
+.stat-l{font-family:var(--ff-ui);font-size:.54rem;letter-spacing:.15em;color:rgba(192,170,130,.45);text-transform:uppercase;margin-top:5px;}
+.scroll-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(192,160,80,.4);font-size:1.3rem;animation:abounce 2.2s infinite;z-index:2;line-height:1;}
+@keyframes abounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+section{position:relative;padding:88px 24px;}
+.wrap{max-width:1080px;margin:0 auto;}
+section.alt{background:var(--cream2);}
+section.dark{background:linear-gradient(160deg,#152033 0%,#0f1f35 100%);color:#e8ddd0;}
+.sec-tag{font-family:var(--ff-ui);font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(160,114,42,.35),transparent);max-width:200px;}
+.dark .sec-tag{color:var(--gold3);}
+.dark .sec-tag::after{background:linear-gradient(to right,rgba(224,184,112,.25),transparent);}
+.sec-h2{font-family:var(--ff-display);font-size:clamp(2rem,5vw,3.3rem);font-weight:700;line-height:1.08;margin-bottom:16px;color:var(--ink);}
+.sec-h2 em{color:var(--blue);font-style:italic;}
+.dark .sec-h2{color:#ede0ca;}
+.dark .sec-h2 em{color:#c8a050;}
+.sec-intro{font-size:.97rem;color:var(--ink3);line-height:1.88;max-width:660px;margin-bottom:52px;}
+.dark .sec-intro{color:rgba(232,221,208,.65);}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:none;}
+
+/* HYPOTHESIS BLOCK */
+.hypothesis-block{background:var(--navy);border:1px solid rgba(224,184,112,.2);border-left:4px solid var(--gold2);border-radius:2px;padding:36px 40px;margin-bottom:52px;box-shadow:var(--shadow-md);}
+.hypothesis-block .hy-tag{font-family:var(--ff-ui);font-size:.54rem;letter-spacing:.2em;color:var(--gold3);text-transform:uppercase;margin-bottom:14px;}
+.hypothesis-block h3{font-family:var(--ff-display);font-size:1.4rem;font-weight:700;color:#ede0ca;margin-bottom:16px;line-height:1.3;}
+.hypothesis-block p{font-size:.9rem;color:rgba(232,221,208,.75);line-height:1.9;}
+.hypothesis-block strong{color:var(--gold3);}
+
+/* NAV GRID */
+.nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:52px;}
+.nav-card{background:var(--white);border:1px solid rgba(26,37,53,.1);border-radius:2px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow-sm);border-top:3px solid var(--blue);}
+.nav-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.nav-card-title{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--ink);}
+.nav-card-desc{font-family:var(--ff-ui);font-size:.72rem;color:var(--ink3);line-height:1.55;}
+.nav-card-num{font-family:var(--ff-display);font-size:2.6rem;font-weight:900;color:rgba(42,74,120,.07);line-height:1;margin-bottom:10px;user-select:none;}
+.nav-card-link{font-family:var(--ff-ui);font-size:.6rem;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;margin-top:auto;padding-top:8px;}
+.nav-card:hover .nav-card-link{color:var(--gold);}
+
+/* VIDEO ANNOUNCE */
+.video-announce{background:var(--navy2);border:1px solid rgba(224,184,112,.14);border-radius:2px;overflow:hidden;box-shadow:var(--shadow-lg);}
+.video-cta{display:inline-block;margin-top:24px;font-family:var(--ff-ui);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#ede0ca;border:1.5px solid rgba(224,184,112,.4);padding:12px 28px;border-radius:3px;transition:all .2s;}
+.video-cta:hover{background:var(--gold2);border-color:var(--gold2);color:var(--navy);}
+
+/* VIDEO BLOCK — cinematic two-column */
+.video-block{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(224,184,112,.14);border-radius:2px;overflow:hidden;box-shadow:var(--shadow-lg);}
+@media(max-width:820px){.video-block{grid-template-columns:1fr;}}
+.video-player-col{background:#000;display:flex;align-items:stretch;}
+.video-player-col video{width:100%;height:100%;min-height:320px;object-fit:contain;display:block;background:#000;}
+.video-info-col{background:var(--navy2);padding:44px 40px;display:flex;flex-direction:column;justify-content:center;}
+.video-tag{font-family:var(--ff-ui);font-size:.54rem;letter-spacing:.22em;color:var(--gold3);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.video-tag::after{content:'';height:1px;flex:1;background:linear-gradient(to right,rgba(224,184,112,.3),transparent);}
+.video-title{font-family:var(--ff-display);font-size:clamp(1.15rem,2.2vw,1.55rem);font-weight:700;color:#ede0ca;margin-bottom:8px;line-height:1.25;}
+.video-subtitle{font-size:.78rem;color:rgba(232,221,208,.45);font-style:italic;margin-bottom:20px;}
+.video-desc{font-size:.86rem;color:rgba(232,221,208,.68);line-height:1.9;margin-bottom:22px;}
+.video-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.video-list li{font-family:var(--ff-ui);font-size:.77rem;color:rgba(232,221,208,.58);display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
+.video-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold2);flex-shrink:0;margin-top:.55em;}
+
+/* ANNOTATION */
+.annotation-box{background:var(--white);border:1px solid rgba(26,37,53,.1);border-radius:2px;padding:36px 40px;box-shadow:var(--shadow-sm);}
+.annotation-box p{font-size:.92rem;color:var(--ink3);line-height:1.9;}
+.annotation-box strong{color:var(--blue);}
+
+footer{text-align:center;padding:26px 20px;border-top:1px solid rgba(26,37,53,.1);background:var(--cream3);font-family:var(--ff-ui);font-size:.64rem;letter-spacing:.07em;color:var(--ink3);}
+footer span{color:var(--blue);}
+.divider{height:1px;background:rgba(26,37,53,.1);}
+
+@media(max-width:780px){section{padding:60px 16px;}.hypothesis-block{padding:24px 20px;}.video-inner{padding:24px 20px;}.annotation-box{padding:24px 20px;}}
+@media(max-width:480px){.hero-h1{font-size:2.4rem;}.hero-stats{gap:18px;}.stat-n{font-size:2rem;}}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">СССР · <b>Космос</b> · ИТМО 2026</a>
+    <button class="nav-toggle" id="navTog">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#hypothesis">Гипотеза</a>
+      <a href="#sections">Разделы</a>
+      <a href="#video">Видео</a>
+      <a href="prehistory.html">РОЛМ</a>
+      <a href="tsiolkovsky.html">Циолковский</a>
+      <a href="pioneers.html">Конструкторы</a>
+      <a href="gdl_gird.html">ГДЛ/ГИРД</a>
+      <a href="space_race.html">Контекст</a>
+      <a href="museum.html">Музей</a>
+      <a href="cards.html">Карточки</a>
+      <a href="test.html">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas id="starfield"></canvas>
+  <div class="orbit"></div><div class="orbit"></div><div class="orbit"></div>
+  <div class="hero-body">
+    <div class="hero-chip">Научно-исследовательская работа · ИТМО · 2026</div>
+    <h1 class="hero-h1">Технологический прорыв<br><em>СССР в космосе</em></h1>
+    <p class="hero-sub">«Соревнование систем» или внутренние стимулы?<br>Почему СССР не высадился на Луну? Потому что цели были другими.</p>
+    <div class="hero-meta">Команда: <span>Махфудх Ахмед Айнин</span> &nbsp;·&nbsp; Науч. рук.: <span>Муравев Д.&nbsp;Е.</span> &nbsp;·&nbsp; ИТМО, Санкт-Петербург</div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n" data-t="1957" data-s="1900">1900</span><div class="stat-l">Год первого спутника</div></div>
+      <div class="stat"><span class="stat-n" data-t="108"  data-s="0">0</span><div class="stat-l">Минут — полёт Гагарина</div></div>
+      <div class="stat"><span class="stat-n" data-t="1903" data-s="1880">1880</span><div class="stat-l">Формула Циолковского</div></div>
+      <div class="stat"><span class="stat-n" data-t="8"    data-s="0">0</span><div class="stat-l">Разделов исследования</div></div>
+    </div>
+  </div>
+  <div class="scroll-arrow">&#8595;</div>
+</section>
+<div class="divider"></div>
+
+<!-- HYPOTHESIS -->
+<section id="hypothesis">
+  <div class="wrap">
+    <div class="sec-tag rv">Рабочая гипотеза</div>
+    <h2 class="sec-h2 rv">Внутренние стимулы как <em>первичный двигатель</em></h2>
+    <div class="hypothesis-block rv">
+      <div class="hy-tag">Рабочая гипотеза проекта</div>
+      <h3>Почему СССР не высадился на Луну? Потому что цели были другими.</h3>
+      <p>Принято считать, что советская космическая программа стала исключительно ответом на внешние вызовы: холодную войну, технологическое соперничество с США и символическую «лунную гонку». Наш проект ставит под сомнение эту упрощённую модель.</p>
+      <br>
+      <p>Мы выдвигаем гипотезу: <strong>первичным двигателем советской космонавтики были внутренние стимулы</strong> — фундаментальные научные изыскания, массовое просвещение, инженерный энтузиазм и долгосрочное стратегическое видение. Теоретическая база, заложенная ещё в 1903 году, сеть общественных организаций (РОЛМ, ГИРД, ГДЛ) и культура системного инженерного мышления создали инфраструктуру, которая позволила СССР совершить исторические прорывы.</p>
+      <br>
+      <p>Отсутствие пилотируемой высадки на Луну в 1960–70-х гг. — не провал, а следствие приоритетов: орбитальные станции, многоразовые системы, фундаментальная физика космоса и отработка технологий долговременного пребывания в невесомости считались более значимыми для науки и экономики. Внешние факторы (гонка вооружений, политическое давление) <strong>ускоряли реализацию, но не создавали её</strong>.</p>
+    </div>
+
+    <div class="annotation-box rv">
+      <p>Интерактивный веб-ресурс исследует историю зарождения советской ракетно-космической отрасли через призму внутренних и внешних мотиваций. На восьми страницах мы прослеживаем путь от рукописных формул К.Э. Циолковского и лекций Я.И. Перельмана до первых запусков ГДЛ и ГИРД, сравниваем развитие программ в СССР, США и Европе, а также представляем уникальные материалы из <strong>Музея космонавтики и ракетной техники</strong> в Иоанновском равелине.</p>
+      <br>
+      <p>Каждая тема сопровождается доказательными карточками, интерактивными сравнительными таблицами и тестом на 33 вопроса. Проект создан для того, чтобы показать: <strong>космос покоряется не только металлом и топливом, но и знанием, волей и верой в невозможное</strong>.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTIONS NAVIGATION -->
+<section id="sections" class="alt">
+  <div class="wrap">
+    <div class="sec-tag rv">Навигация по разделам</div>
+    <h2 class="sec-h2 rv">Структура <em>исследования</em></h2>
+    <p class="sec-intro rv">Восемь тематических страниц — от первых просветителей до интерактивного теста. Каждый раздел раскрывает один аспект гипотезы о первичности внутренних стимулов.</p>
+    <div class="nav-grid">
+      <a class="nav-card rv" href="prehistory.html">
+        <div class="nav-card-num">01</div>
+        <div class="nav-card-title">РОЛМ и первые просветители</div>
+        <div class="nav-card-desc">Общество любителей мироведения, Перельман, Прянишников, Дом занимательной науки.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="tsiolkovsky.html" style="transition-delay:.05s">
+        <div class="nav-card-num">02</div>
+        <div class="nav-card-title">Теоретический фундамент</div>
+        <div class="nav-card-desc">Формула Циолковского 1903 года, «Космический рейс», предсказания будущего.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="pioneers.html" style="transition-delay:.1s">
+        <div class="nav-card-num">03</div>
+        <div class="nav-card-title">Первые конструкторы</div>
+        <div class="nav-card-desc">Цандер, Кондратюк, Тихомиров, Граве, Филиппов, Сериков — строители пути к звёздам.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="gdl_gird.html" style="transition-delay:.15s">
+        <div class="nav-card-num">04</div>
+        <div class="nav-card-title">Лаборатории: ГДЛ и ГИРД</div>
+        <div class="nav-card-desc">Хронология, ЭРД, РЛА, гибридные и жидкостные ракеты, объединение в РНИИ.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="space_race.html" style="transition-delay:.2s">
+        <div class="nav-card-num">05</div>
+        <div class="nav-card-title">Мировой контекст</div>
+        <div class="nav-card-desc">Сравнительная таблица программ, шкала факторов, Годдард, Оберт, VfR.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="museum.html" style="transition-delay:.25s">
+        <div class="nav-card-num">06</div>
+        <div class="nav-card-title">Музей космонавтики</div>
+        <div class="nav-card-desc">Иоанновский равелин, высоковольтная установка ЭРД, наследие Глушко, 1973 год.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="cards.html" style="transition-delay:.3s">
+        <div class="nav-card-num">07</div>
+        <div class="nav-card-title">10 доказательных карточек</div>
+        <div class="nav-card-desc">Событие → классификация (внутренний/внешний/смешанный) → связь с гипотезой.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+      <a class="nav-card rv" href="test.html" style="transition-delay:.35s">
+        <div class="nav-card-num">08</div>
+        <div class="nav-card-title">Интерактивный тест</div>
+        <div class="nav-card-desc">33 вопроса, случайная выборка 10, автопроверка, интерпретация результата.</div>
+        <div class="nav-card-link">Перейти →</div>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- VIDEO ANNOUNCEMENT -->
+<section id="video" class="dark">
+  <div class="wrap">
+    <div class="sec-tag rv">Документальное видео</div>
+    <h2 class="sec-h2 rv">«Заячий остров: колыбель <em>ракетных двигателей</em>»</h2>
+    <div class="video-announce rv">
+      <div class="video-info-col">
+        <div class="video-tag">Документальный фильм · 5–8 минут</div>
+        <div class="video-title">Заячий остров: колыбель ракетных двигателей</div>
+        <div class="video-subtitle">Иоанновский равелин Петропавловской крепости, 1930-е годы</div>
+        <div class="video-desc">Погрузитесь в атмосферу 1930-х годов: как в стенах Петропавловской крепости испытывались первые в мире электрические ракетные двигатели, как ветераны ГДЛ своими руками создавали музей в 1973 году, и как наследие Глушко и Цандера дошло до наших дней.</div>
+        <ul class="video-list">
+          <li>Редкие архивные кадры и фотографии мастерских ГДЛ</li>
+          <li>Объяснение принципа работы высоковольтной установки (испарение проволоки разрядом)</li>
+          <li>История создания музея по инициативе самих ветеранов</li>
+          <li>Визит В.П. Глушко в 1978 году и встреча с сослуживцами</li>
+          <li>Параллель: от первых ЭРД до выхода Леонова в открытый космос (1965)</li>
+        </ul>
+        <a href="museum.html" class="video-cta">Смотреть на странице Музей →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Технологический прорыв СССР в космосе</span> · Научно-исследовательский проект · ИТМО · Санкт-Петербург · 2026
+</footer>
+
+<script>
+// Nav toggle
+document.getElementById('navTog').addEventListener('click',function(){
+  document.getElementById('main-nav').classList.toggle('open');
+});
+
+// Starfield
+(function(){
+  var c=document.getElementById('starfield');
+  if(!c)return;
+  var ctx=c.getContext('2d');
+  var stars=[];
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  function init(){resize();stars=[];for(var i=0;i<220;i++){stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.1+.15,a:Math.random(),s:Math.random()*.4+.05});}}
+  function draw(){ctx.clearRect(0,0,c.width,c.height);stars.forEach(function(s){s.a+=s.s*.012;if(s.a>1)s.s=-s.s;if(s.a<0){s.s=-s.s;}var op=Math.max(0,Math.min(1,s.a));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(255,240,200,'+op+')';ctx.fill();});requestAnimationFrame(draw);}
+  init();draw();
+  window.addEventListener('resize',init);
+})();
+
+// Counter animation
+document.querySelectorAll('.stat-n[data-t]').forEach(function(el){
+  var target=parseInt(el.dataset.t), start=parseInt(el.dataset.s);
+  var duration=1800, step=(target-start)/duration*16;
+  var current=start;
+  var timer=setInterval(function(){
+    current=Math.min(target,current+step);
+    el.textContent=Math.floor(current);
+    if(current>=target)clearInterval(timer);
+  },16);
+});
+
+// Reveal on scroll
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+
+// Video autoplay on click is handled natively by the browser controls
+
+</script>
+</body>
+</html>
